@@ -10,6 +10,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # l'exercice « relier sélecteur et spécificité » devient Q6 et Q7 (deux des quatre paires).
 # Q8 et Q9 : test formatif « Développement d'interfaces 2 » du 31 mars 2026, sans corrigé (réponses déduites).
 # Q9 : l'affirmation du test sur !important (« augmente la spécificité », ambiguë) est reformulée à la demande de Manuel : « donne la priorité quelle que soit la spécificité », comptée vraie.
+# Q10 ajoutée par Manuel le 2026-12-08 (vrai/faux) ; réponse « faux » déduite.
 ---
 
 **1. Quelles affirmations sont vraies concernant le sélecteur de classe ?**
@@ -135,4 +136,16 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p>Quand deux règles visent le même élément, la plus spécifique l'emporte, et un id pèse plus que n'importe quel nombre de classes. <code>!important</code> passe par-dessus : la déclaration l'emporte sur toutes celles qui n'ont pas <code>!important</code>, même plus spécifiques. Entre deux déclarations <code>!important</code>, c'est de nouveau la spécificité qui décide. À utiliser avec modération, car cela rend le CSS difficile à maintenir.</p>
+</details>
+
+---
+
+**10. La spécificité ne concerne que les propriétés qui règlent la mise en page.**
+
+- [ ] Vrai.
+- [x] Faux.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Faux. La spécificité départage deux règles en conflit pour n'importe quelle propriété : couleur, typographie, marges, affichage… Elle dépend du sélecteur, pas de la propriété.</p>
 </details>

@@ -7,6 +7,7 @@ niveau: 1
 source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q1 (schéma à annoter), Q3 et Q4 (réponses à écrire) sont transformées en QCM, leurres ajoutés.
+# Q10 ajoutée par Manuel le 2026-12-08, bonne réponse donnée par lui.
 ---
 
 **1. Quelles sont les trois zones qui encadrent le contenu d'une boîte, de l'intérieur vers l'extérieur ?**
@@ -116,7 +117,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 
 <details>
   <summary>Voir la réponse</summary>
-  <p>Les marges verticales voisines fusionnent : seule la plus grande est gardée, soit 30px (et non 30 + 20).</p>
+  <p>Les marges verticales voisines fusionnent : seule la plus grande est gardée, soit 30px (et non 30 + 20), quel que soit l'élément qui la porte. Cette fusion n'a lieu que dans le flux normal : entre les enfants d'un conteneur flex ou grid, les marges s'additionnent.</p>
 </details>
 
 ---
@@ -132,4 +133,18 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p>La fusion des marges (margin collapsing) ne concerne que les marges verticales, et seulement les marges : ni le padding ni la bordure ne fusionnent, et <code>box-sizing</code> n'y change rien.</p>
+</details>
+
+---
+
+**10. Quelle propriété définit la marge intérieure ?**
+
+- [ ] `margin`
+- [x] `padding`
+- [ ] `interior-margin`
+- [ ] `border`
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>padding</code> est l'espace entre le contenu et la bordure. <code>margin</code> est la marge extérieure, au-delà de la bordure, et <code>interior-margin</code> n'existe pas.</p>
 </details>
