@@ -574,7 +574,7 @@ function exportText(f) {
     const fb = explain(x) ? '####' + giftEsc(explain(x)) : '', head = `::${x.id}::[markdown]${giftEsc(qPlain(x))}`;
     if (x.type === 'vrai-faux') return `${head} {${x.options[0].correct ? 'TRUE' : 'FALSE'}${fb}}`;
     const n = x.options.filter(o => o.correct).length;
-    return `${head} {\n${x.options.map(o => '  ' + (n === 1 ? (o.correct ? '=' : '~') : (o.correct ? `~%${Math.floor(100 / n)}%` : '~%-100%')) + giftEsc(optText(o))).join('\n')}\n  ${fb}\n}`;
+    return `${head} {\n${x.options.map(o => '  ' + (x.type !== 'qcm-multiple' ? (o.correct ? '=' : '~') : (o.correct ? `~%${Math.floor(100 / n)}%` : '~%-100%')) + giftEsc(optText(o))).join('\n')}\n  ${fb}\n}`;
   }).join('\n\n') + '\n';
   if (f === 'kahoot') return ['Question\tAnswer 1\tAnswer 2\tAnswer 3\tAnswer 4\tTime limit (sec)\tCorrect answer(s)'].concat(qs.map(x => {
     const o = x.options.slice(0, 4), cut = (s, n) => String(s).replace(/`/g, '').replace(/\s+/g, ' ').slice(0, n);

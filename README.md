@@ -106,7 +106,7 @@ termes: [css-grid, flexbox, css]
 
 - `matiere` : une clé de `categories.yml` (`com`, `graph`, `uiux`, `web`, `av`).
 - `termes` : les `id` des fiches concernées ; le quiz apparaît alors dans « Questions liées » sur ces fiches.
-- Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Chaque question doit avoir au moins une bonne réponse cochée.
+- Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Pour garder des cases à cocher quand une seule réponse est juste (sans trahir qu'il n'y en a qu'une), ajouter la ligne `<!-- plusieurs réponses -->` sous la question. Chaque question doit avoir au moins une bonne réponse cochée.
 
 ## Modifier les consignes du mode Défi
 

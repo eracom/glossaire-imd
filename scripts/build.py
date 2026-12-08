@@ -121,7 +121,8 @@ def load_quiz(path, ids, cats):
         d = re.search(r'<details>.*?</summary>(.*?)</details>', block, re.S)
         labels = [o.rstrip('.').lower() for _, o in opts]
         n_ok = sum(c for c, _ in opts)
-        typ = 'ouverte' if not opts else 'vrai-faux' if labels == ['vrai', 'faux'] else 'qcm-multiple' if n_ok > 1 else 'qcm'
+        multi = n_ok > 1 or re.search(r'<!--\s*plusieurs réponses\s*-->', block, re.I)  # cases à cocher même avec une seule bonne réponse
+        typ = 'ouverte' if not opts else 'vrai-faux' if labels == ['vrai', 'faux'] else 'qcm-multiple' if multi else 'qcm'
         q = dict(id=f"{fm['id']}-{len(qs) + 1}", type=typ, question=m.group(1).strip(),
                  options=[dict(texte=o, correct=c) for c, o in opts], explication=strip_html(d.group(1)) if d else '')
         if opts and n_ok == 0: errors.append(f'quiz/{path.name} : question {len(qs) + 1} sans bonne réponse cochée [x]')
@@ -170,7 +171,7 @@ def gift(quiz):
             out.append(f"{head} {{{'TRUE' if q['options'][0]['correct'] else 'FALSE'}{fb}}}")
         else:
             n = sum(o['correct'] for o in q['options'])
-            w = lambda o: ('=' if o['correct'] else '~') if n == 1 else (f"~%{100 // n}%" if o['correct'] else '~%-100%')
+            w = lambda o: ('=' if o['correct'] else '~') if q['type'] == 'qcm' else (f"~%{100 // n}%" if o['correct'] else '~%-100%')
             out.append(head + ' {\n' + '\n'.join(f"  {w(o)}{e(o['texte'])}" for o in q['options']) + f"\n  {fb}\n}}")
         out.append('')
     return '\n'.join(out)
