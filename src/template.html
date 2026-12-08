@@ -61,7 +61,7 @@ h1 a{text-decoration:none}
    </div>
    <span class="draft" id="drafts"></span>
   </div>
-  <nav class="views" aria-label="Vues"><a href="#" data-v="defs">Définitions</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#composer" data-v="composer">Composer</a><a href="#sources" data-v="sources">Sources</a></nav>
+  <nav class="views" aria-label="Vues"><a href="#" data-v="defs">Définitions</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#defi" data-v="defi">Défi</a><a href="#composer" data-v="composer">Composer</a><a href="#sources" data-v="sources">Sources</a></nav>
   <div class="search" id="searchbar">
    <input id="q" type="search" placeholder="Chercher un terme, en français, anglais ou allemand…" aria-label="Chercher" autocomplete="off">
    <div class="lang" role="group" aria-label="Langue des entrées">
@@ -203,6 +203,34 @@ h3.sec{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 10px}
 <section id="v-composer" class="view comp wrap"></section>
 
 <style>
+.defi{padding-block:28px 72px;max-width:980px}
+.defi h2{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.pickcats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pickcats label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-top:6px solid var(--c);border-radius:4px 4px 10px 10px;padding:8px 14px;cursor:pointer;min-height:44px;font-weight:600}
+.pickcats label:has(input:checked){border-color:var(--ink);border-top-color:var(--c)}
+.pickcats input,.opt-line input{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.opt-line{display:flex;gap:10px;align-items:center;cursor:pointer;margin:0 0 22px;min-height:44px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:18px 0}
+.fc{border:2px solid var(--ink);border-radius:14px;padding:16px 20px 20px;min-height:210px;display:flex;flex-direction:column;gap:8px}
+.fc .kind{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.04em}
+.fc.concept{border-top:10px solid var(--c,var(--ink))}
+.fc.concept .nm{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;text-wrap:balance;margin:0}
+.fc .fdef{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.55;margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.fc .fdef a{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:14px}
+.fc.consigne{background:var(--ink);color:var(--bg)}
+.fc.consigne .kind{color:inherit;opacity:.75}
+.fc.consigne p{font-size:clamp(21px,2.8vw,27px);line-height:1.3;font-weight:600;margin:0;text-wrap:balance}
+.fc.consigne u{text-decoration-thickness:2px;text-underline-offset:4px}
+.fc.consigne .linkbtn{margin-top:auto;align-self:flex-start;font-size:14px;opacity:.85;min-height:32px}
+.answer{width:100%;min-height:96px;border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:17px;resize:vertical}
+.how{margin:28px 0 0;max-width:68ch}
+.how summary{cursor:pointer;font-weight:600;min-height:32px}
+.how ol{padding-left:22px}
+.cred{margin-top:28px;font-size:14px;color:var(--mute);max-width:68ch}
+</style>
+<section id="v-defi" class="view defi wrap" aria-live="polite"></section>
+
+<style>
 .biblio{padding-block:28px 72px}
 .biblio h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px;font-weight:800}
 .biblio .lead{max-width:62ch}
@@ -220,10 +248,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 
 <script id="data" type="application/json">__DATA__</script>
 <script id="quizzes" type="application/json">__QUIZ__</script>
+<script id="consignes" type="application/json">__DEFI__</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
 const QZ = JSON.parse(document.getElementById('quizzes').textContent);
+const DF = JSON.parse(document.getElementById('consignes').textContent);
 const T = D.termes, C = D.categories, S = D.sources || {}, BY = Object.fromEntries(T.map(t => [t.id, t]));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -338,7 +368,7 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
   lang = b.dataset.l; store('lang', lang);
   document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', x === b));
   rebuildGen(); picked.clear();
-  drawList(); if (view === 'fiche' || view === 'quiz' || view === 'composer') route();
+  drawList(); if (view === 'defi') drawDefi(); else if (view === 'fiche' || view === 'quiz' || view === 'composer') route();
 }));
 $('#q').addEventListener('input', e => { q = norm(e.target.value.trim()); if (view === 'composer') drawComposer(); else { if (view !== 'defs') go(''); drawList(); } });
 $('#full').addEventListener('change', e => { $('#list').classList.toggle('full', e.target.checked); store('full', e.target.checked ? '1' : '0'); });
@@ -389,7 +419,7 @@ function drawFiche(t) {
      <p class="def" lang="${fallback(t) ? 'fr' : lang}">${esc(dl(t))}</p>
      ${t.note ? `<p class="note"><b>À vérifier :</b> ${esc(t.note)}</p>` : ''}
      ${sourcesHtml(t)}
-     <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><button class="btn" id="cp-link">Copier le lien</button><button class="btn" id="cp-md">Copier en Markdown</button><span id="cp-ok" class="soon" role="status"></span></div>
+     <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><a class="btn" href="#defi-${esc(t.id)}">Me défier</a><button class="btn" id="cp-link">Copier le lien</button><button class="btn" id="cp-md">Copier en Markdown</button><span id="cp-ok" class="soon" role="status"></span></div>
     </article>
     <aside class="side" style="--c:var(--${t.categories[0]})">
      <h3>Matières</h3><div class="chips">${t.categories.map(c => `<button class="chip" data-c="${c}"><i class="dot" style="--c:var(--${c})"></i>${esc(C[c])}</button>`).join('')}</div>
@@ -424,7 +454,8 @@ function drawQuizHome() {
   const card = z => `<a class="qcard" href="#quiz-${z.id}" style="--c:var(--${z.cat || 'ink'})"><span class="draft${z.auto ? ' auto' : ''}" style="align-self:flex-start${z.auto ? '' : ';color:var(--ink)'}">${z.auto ? '● Automatique' : '● Rédigé'}</span><b>${esc(z.title)}</b><span class="soon">${esc(z.desc)}</span>${bestHtml(z.id)}</a>`;
   $('#v-quiz').innerHTML = `<h2>Quiz</h2><p class="lead">Testez-vous en mode révision (corrigé après chaque question) ou en mode test (corrigé à la fin). Les quiz de vocabulaire suivent la langue choisie en haut (FR, EN, DE). Vos meilleurs scores restent dans ce navigateur, nulle part ailleurs.</p>
    <h3 class="sec">Quiz rédigés</h3><div class="grid">${L.filter(z => !z.auto).map(card).join('') || '<p class="soon">Aucun quiz rédigé dans cette matière pour l\'instant.</p>'}</div>
-   <h3 class="sec">Vocabulaire, généré depuis le glossaire</h3><div class="grid">${L.filter(z => z.auto).map(card).join('')}</div>`;
+   <h3 class="sec">Vocabulaire, généré depuis le glossaire</h3><div class="grid">${L.filter(z => z.auto).map(card).join('')}</div>
+   <h3 class="sec">Se défier, sans corrigé automatique</h3><div class="grid"><a class="qcard" href="#defi"><span class="draft" style="align-self:flex-start;color:var(--ink)">● Défi</span><b>Concept × consigne</b><span class="soon">On tire un terme et une consigne (un exemple, un dessin, une comparaison…), on répond à voix haute ou par écrit, puis on vérifie avec la définition.</span></a></div>`;
 }
 
 /* ---------- déroulement d'un quiz ---------- */
@@ -559,15 +590,134 @@ function showExport(f) {
   $('#ex').focus(); $('#ex').select();
 }
 
+/* ---------- défi : concept × consigne (d'après Adragna, 2016) ---------- */
+const DC = DF.consignes || [], DSTRAT = DF.strategies || {};
+const hard = new Set((() => { try { return JSON.parse(store('defi-revoir') || '[]'); } catch (e) { return []; } })().filter(id => BY[id]));
+const saveHard = () => store('defi-revoir', JSON.stringify([...hard]));
+let dCats = new Set((store('defi-cats') || '').split(',').filter(c => C[c]));
+let dSize = store('defi-size') || '10', dComp = store('defi-comp') !== '0', dz = null;
+const ctext = c => (c.textes[lang] || c.textes.fr).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');   // espaces insécables de la typographie française
+function partnerOf(t, pool) {   // deuxième concept : d'abord « ne pas confondre », puis « voir aussi », sinon même matière
+  const near = t.confondre.concat(t.voir).map(id => BY[id]).filter(Boolean);
+  if (near.length) return near[Math.floor(Math.random() * near.length)];
+  const same = pool.filter(x => x.id !== t.id && x.categories.some(c => t.categories.includes(c)));
+  return same.length ? same[Math.floor(Math.random() * same.length)] : null;
+}
+const FALLBACK_C = { id: '', textes: { fr: 'Explique ce concept avec tes propres mots.' }, strategie: '', concepts: 1, matieres: [] };
+function drawCombo(t) {
+  const u = partnerOf(t, T);
+  const pool = DC.filter(c => (!c.matieres.length || c.matieres.some(m => t.categories.includes(m))) && (c.concepts === 1 || (dComp && u)));
+  const fresh = pool.filter(c => c.id !== dz.lastC), from = fresh.length ? fresh : pool;
+  const c = from[Math.floor(Math.random() * from.length)] || FALLBACK_C;
+  dz.lastC = c.id;
+  return { t, c, u: c.concepts === 2 ? u : null, flipped: false };
+}
+function leaveDefi() { dz = null; if (location.hash === '#defi') { drawDefi(); scrollTo(0, 0); } else location.hash = 'defi'; }
+function startDefi(deck, o = {}) {
+  dz = { deck: shuffle(deck), i: 0, ok: [], ko: [], single: !!o.single, lastC: null };
+  dz.cur = drawCombo(dz.deck[0]); drawDefi();
+}
+document.querySelector('.views a[data-v=defi]').addEventListener('click', e => { if (location.hash === '#defi') { e.preventDefault(); leaveDefi(); } });   // déjà sur #defi : retour aux réglages
+function drawDefi() { if (dz) drawDefiCard(); else drawDefiHome(); }
+const srcLine = () => { const s = DF.source; return s ? `Méthode d'après ${refHtml(s)}` : ''; };
+function drawDefiHome() {
+  const cats = Object.keys(C), sel = dCats.size ? dCats : new Set(cats);
+  const nOf = c => T.filter(t => t.categories.some(x => c.has(x))).length;
+  const hardIn = [...hard].filter(id => BY[id].categories.some(x => sel.has(x)));
+  $('#v-defi').innerHTML = `<h2>Défi : concept × consigne</h2>
+   <p class="lead">On tire une carte <b>concept</b> (un terme du glossaire) et une carte <b>consigne</b> (donner un exemple, dessiner, expliquer à un enfant, comparer deux notions…). On répond à voix haute ou par écrit, puis on retourne la carte pour vérifier avec la définition. Les cartes qui ont posé problème sont notées « à revoir », dans ce navigateur seulement.</p>
+   <h3 class="sec">Matières à mélanger</h3>
+   <div class="pickcats">${cats.map(c => `<label style="--c:var(--${c})"><input type="checkbox" value="${c}" ${sel.has(c) ? 'checked' : ''}>${esc(C[c])}</label>`).join('')}</div>
+   <h3 class="sec">Paquet</h3>
+   <div class="ctl"><div class="seg" role="group" aria-label="Taille du paquet">${[['10', '10 cartes'], ['20', '20 cartes'], ['tout', `Toutes (${nOf(sel)})`], ['revoir', `À revoir (${hardIn.length})`]].map(([k, v]) => `<button data-z="${k}" aria-pressed="${dSize === k}">${v}</button>`).join('')}</div></div>
+   <label class="opt-line"><input type="checkbox" id="d-comp" ${dComp ? 'checked' : ''}> Inclure les consignes de comparaison (deux concepts tirés)</label>
+   <div class="acts" style="margin-top:0"><button class="btn main" id="d-go">Tirer les cartes</button><span class="soon" id="d-msg" role="status"></span></div>
+   ${hard.size ? `<h3 class="sec" style="margin-top:32px">À revoir (${hard.size})</h3><div class="chips">${[...hard].map(id => chip(id)).join('')}</div>
+     <div class="acts" style="margin-top:12px"><button class="btn" id="d-clear">Vider la liste</button></div>` : ''}
+   <details class="how"><summary>Pourquoi ça marche</summary>
+    <p>Chaque tirage oblige à manipuler la notion autrement qu'en relisant : la produire de mémoire (<i>remémoration</i>), la relier à autre chose (<i>élaboration</i>), en trouver un <i>exemple concret</i>, la dessiner (<i>double codage</i>) ou la <i>comparer</i> à une autre. Mélanger plusieurs matières (<i>interleaving</i>) aide à faire des liens entre les cours.</p>
+    <ol><li>Répondez vraiment, à voix haute ou par écrit : il s'agit de vérifier qu'on sait formuler la réponse, pas seulement qu'on « l'a en tête ».</li>
+     <li>Retournez la carte et comparez avec la définition.</li>
+     <li>À la fin du paquet, relisez les fiches des cartes « à revoir », puis rejouez-les.</li></ol>
+    <p>En classe : projetez un tirage, répondez en binôme, puis présentez au groupe.</p></details>
+   <p class="cred">${srcLine()}. Les consignes sont un premier jet à relire et s'adaptent par matière (fichier <code>consignes.yml</code>).</p>`;
+  const v = $('#v-defi');
+  v.querySelectorAll('.pickcats input').forEach(b => b.onchange = () => {
+    const on = [...v.querySelectorAll('.pickcats input:checked')].map(x => x.value);
+    if (!on.length) { b.checked = true; return; }   // au moins une matière
+    dCats = new Set(on.length === cats.length ? [] : on); store('defi-cats', [...dCats].join(','));
+    drawDefiHome();
+  });
+  v.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { dSize = b.dataset.z; store('defi-size', dSize); drawDefiHome(); });
+  $('#d-comp').onchange = e => { dComp = e.target.checked; store('defi-comp', dComp ? '1' : '0'); };
+  if ($('#d-clear')) $('#d-clear').onclick = () => { hard.clear(); saveHard(); drawDefiHome(); };
+  $('#d-go').onclick = () => {
+    let deck = dSize === 'revoir' ? hardIn.map(id => BY[id]) : T.filter(t => t.categories.some(x => sel.has(x)));
+    if (!deck.length) { $('#d-msg').textContent = 'Aucune carte à revoir dans ces matières.'; return; }
+    if (dSize === '10' || dSize === '20') deck = shuffle(deck).slice(0, +dSize);
+    startDefi(deck); scrollTo(0, 0);
+  };
+}
+function fillConsigne(c, t, u) {
+  return ctext(c).split(/(\{[12]\})/).map(p => p === '{1}' ? `<u>${esc(name(t))}</u>` : p === '{2}' ? `<u>${esc(name(u))}</u>` : esc(p)).join('');
+}
+function conceptCard(x, flipped, k) {
+  return `<article class="fc concept" style="--c:var(--${x.categories[0]})"><span class="kind">Concept${k ? ' ' + k : ''} ${dots(x)}</span>
+   <p class="nm">${esc(name(x))}</p><div class="alt">${esc(others(x))}</div>
+   ${flipped ? `<p class="fdef" lang="${fallback(x) ? 'fr' : lang}">${esc(dl(x))} <a href="#${esc(x.id)}">Ouvrir la fiche</a></p>` : ''}</article>`;
+}
+function drawDefiCard() {
+  const z = dz;
+  if (z.i >= z.deck.length) return drawDefiEnd();
+  const { t, c, u, flipped } = z.cur;
+  const v = $('#v-defi'), multi = !z.single;
+  v.style.setProperty('--c', `var(--${t.categories[0]})`);
+  v.innerHTML = `<div class="qmeta"><span>${z.single ? '<a href="#' + esc(t.id) + '">← Retour à la fiche</a>' : 'Défi · concept × consigne'}</span><span>${multi ? `Carte ${z.i + 1} sur ${z.deck.length}` : ''}${hard.has(t.id) ? ' · à revoir' : ''}</span></div>
+   ${multi ? `<div class="bar"><i style="width:${z.i / z.deck.length * 100}%"></i></div>` : ''}
+   <div class="duo">${conceptCard(t, flipped, u ? 1 : 0)}${u ? conceptCard(u, flipped, 2) : ''}
+    <article class="fc consigne"><span class="kind">Consigne${c.strategie ? ' · ' + esc(DSTRAT[c.strategie] || c.strategie) : ''}</span><p>${u ? fillConsigne(c, t, u) : esc(ctext(c))}</p>
+     ${flipped ? '' : '<button class="linkbtn" id="d-other">Tirer une autre consigne</button>'}</article></div>
+   <textarea class="answer" id="d-ans" placeholder="Répondez à voix haute, ou écrivez ici (rien n'est enregistré ni envoyé)." aria-label="Votre réponse">${esc(z.draft || '')}</textarea>
+   <div class="acts">${flipped
+     ? `<button class="btn main" data-m="ok">Je savais</button><button class="btn" data-m="ko">À revoir</button>`
+     : `<button class="btn main" id="d-flip">Retourner ${u ? 'les cartes' : 'la carte'} : voir la définition</button>`}
+    <button class="btn" id="d-stop">${z.single ? 'Autres réglages' : 'Arrêter'}</button></div>`;
+  $('#d-stop').onclick = leaveDefi;
+  $('#d-ans').oninput = e => { z.draft = e.target.value; };
+  if ($('#d-other')) $('#d-other').onclick = () => { z.cur = drawCombo(t); drawDefiCard(); };
+  if ($('#d-flip')) $('#d-flip').onclick = () => { z.cur.flipped = true; drawDefiCard(); v.querySelector('[data-m=ok]')?.focus(); };
+  v.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+    const ok = b.dataset.m === 'ok';
+    for (const x of [t, u].filter(Boolean)) ok ? hard.delete(x.id) : hard.add(x.id);   // la note vaut pour toutes les cartes concept du tirage
+    saveHard(); (ok ? z.ok : z.ko).push(t);
+    z.draft = '';
+    if (z.single) { z.cur = drawCombo(t); return drawDefiCard(); }
+    z.i++; if (z.i < z.deck.length) z.cur = drawCombo(z.deck[z.i]);
+    drawDefiCard(); scrollTo(0, 0);
+  });
+}
+function drawDefiEnd() {
+  const z = dz, ko = [...new Set(z.ko)];
+  $('#v-defi').innerHTML = `<div class="qmeta"><span>Défi · concept × consigne</span><span>Paquet terminé</span></div><div class="bar"><i style="width:100%"></i></div>
+   <p class="score">${z.ok.length} / ${z.deck.length}</p>
+   <p class="lead">${ko.length ? `${ko.length === 1 ? 'Une carte' : ko.length + ' cartes'} à revoir : relisez ${ko.length === 1 ? 'sa fiche' : 'leurs fiches'}, assurez-vous de pouvoir formuler une réponse juste, puis rejouez-${ko.length === 1 ? 'la' : 'les'}.` : 'Toutes les cartes du paquet sont passées.'}</p>
+   ${ko.length ? `<div class="chips">${ko.map(x => chip(x.id)).join('')}</div>` : ''}
+   <div class="acts">${ko.length ? '<button class="btn main" id="d-redo">Rejouer les cartes à revoir</button>' : ''}<button class="btn" id="d-again">Remélanger et recommencer</button><button class="btn" id="d-set">Changer les réglages</button></div>`;
+  if ($('#d-redo')) $('#d-redo').onclick = () => startDefi(ko);
+  $('#d-again').onclick = () => startDefi(z.deck);
+  $('#d-set').onclick = leaveDefi;
+  scrollTo(0, 0);
+}
+
 /* ---------- routage ---------- */
 let view = 'defs';
 function show(v) {
   view = v;
-  for (const id of ['defs', 'fiche', 'quiz', 'run', 'composer', 'sources']) $('#v-' + id).classList.toggle('on', id === v);
+  for (const id of ['defs', 'fiche', 'quiz', 'run', 'composer', 'sources', 'defi']) $('#v-' + id).classList.toggle('on', id === v);
   const nav = v === 'run' ? 'quiz' : v === 'fiche' ? 'defs' : v;
   document.querySelectorAll('.views a').forEach(a => a.dataset.v === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#searchbar').style.display = v === 'run' || v === 'sources' ? 'none' : ''; $('#q').style.display = v === 'quiz' ? 'none' : '';
-  $('#tabs').style.display = v === 'run' || v === 'sources' ? 'none' : '';
+  $('#searchbar').style.display = v === 'run' || v === 'sources' ? 'none' : ''; $('#q').style.display = v === 'quiz' || v === 'defi' ? 'none' : '';
+  $('#tabs').style.display = v === 'run' || v === 'sources' || v === 'defi' ? 'none' : '';
   $('#q').placeholder = v === 'composer' ? 'Chercher une question, une réponse ou un terme…' : 'Chercher un terme, en français, anglais ou allemand…';
 }
 function go(h) { if (h) location.hash = h; else if (location.hash) { history.pushState('', '', location.pathname + location.search); route(); } }
@@ -576,6 +726,8 @@ function route() {
   if (BY[id]) { show('fiche'); drawFiche(BY[id]); document.title = name(BY[id]) + ' · Glossaire IMD'; scrollTo(0, 0); return; }
   if (id === 'quiz') { show('quiz'); drawQuizHome(); document.title = 'Quiz · Glossaire IMD'; return; }
   if (id === 'sources') { show('sources'); drawSources(); document.title = 'Sources · Glossaire IMD'; scrollTo(0, 0); return; }
+  if (id === 'defi') { show('defi'); dz = null; drawDefi(); document.title = 'Défi · Glossaire IMD'; scrollTo(0, 0); return; }
+  if (id.startsWith('defi-') && BY[id.slice(5)]) { show('defi'); startDefi([BY[id.slice(5)]], { single: true }); document.title = 'Défi · ' + name(BY[id.slice(5)]) + ' · Glossaire IMD'; scrollTo(0, 0); return; }
   if (id === 'composer') { show('composer'); drawComposer(); document.title = 'Composer · Glossaire IMD'; return; }
   if (id.startsWith('quiz-') || id.startsWith('test-')) { const r = buildRun(id); if (r && r.qs.length) { run = r; show('run'); startScreen(r); document.title = r.title + ' · Glossaire IMD'; scrollTo(0, 0); return; } }
   show('defs'); document.title = 'Glossaire IMD';

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Construit le site Glossaire IMD.
 
-Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives), sources.yml (ouvrages cités dans les fiches)
-et quiz/*.md (format cours-web avec [x]),
+Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives), sources.yml (ouvrages cités dans les fiches),
+quiz/*.md (format cours-web avec [x]) et consignes.yml (cartes consignes du mode Défi),
 vérifie les données, puis écrit dans dist/ :
   - index.html          le site complet (données intégrées, fonctionne aussi en file://)
   - glossaire.json      toutes les fiches
@@ -18,7 +18,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 STATUTS = {'brouillon', 'valide'}
-RESERVED = {'quiz', 'composer', 'sources'}   # ancres du site, interdites comme id de terme
+RESERVED = {'quiz', 'composer', 'sources', 'defi'}   # ancres du site, interdites comme id de terme
 LANGS = ['fr', 'en', 'de']          # le français est la langue de référence, obligatoire
 errors, warnings = [], []
 missing = {l: 0 for l in LANGS[1:]}
@@ -129,6 +129,37 @@ def load_quiz(path, ids, cats):
     fm['questions'] = [q for q in qs if q['type'] != 'ouverte']  # le site ne gère pas encore les questions ouvertes
     return fm
 
+CONSIGNE_KEYS = {'id', 'fr', 'en', 'de', 'strategie', 'concepts', 'matieres', 'statut'}
+
+def load_consignes(cats):
+    path = ROOT / 'consignes.yml'
+    if not path.exists(): return {'source': None, 'strategies': {}, 'consignes': []}
+    d = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
+    strat = d.get('strategies') or {}
+    out, seen = [], set()
+    for i, c in enumerate(d.get('consignes') or [], 1):
+        where = f'consignes.yml : consigne n° {i}' + (f' « {c.get("id")} »' if isinstance(c, dict) and c.get('id') else '')
+        if not isinstance(c, dict) or not c.get('id') or not c.get('fr'):
+            errors.append(f'{where} sans « id » ou sans texte « fr »'); continue
+        for k in set(c) - CONSIGNE_KEYS: errors.append(f'{where} : champ « {k} » inconnu (attendu : {", ".join(sorted(CONSIGNE_KEYS))})')
+        if c['id'] in seen: errors.append(f'{where} : id en double')
+        seen.add(c['id'])
+        n = c.get('concepts', 1)
+        if n not in (1, 2): errors.append(f'{where} : concepts doit valoir 1 ou 2')
+        if c.get('strategie') not in strat: errors.append(f'{where} : stratégie « {c.get("strategie")} » absente de « strategies »')
+        for m in c.get('matieres') or []:
+            if m not in cats: errors.append(f'{where} : matière inconnue « {m} »')
+        if c.get('statut', 'brouillon') not in STATUTS: errors.append(f'{where} : statut « {c.get("statut")} » (attendu : {", ".join(sorted(STATUTS))})')
+        txt = {l: str(c[l]).strip() for l in LANGS if c.get(l)}
+        for l, t in txt.items():
+            if n == 2 and not ('{1}' in t and '{2}' in t): errors.append(f'{where} ({l}) : une consigne à deux concepts doit contenir {{1}} et {{2}}')
+            if n == 1 and ('{1}' in t or '{2}' in t): errors.append(f'{where} ({l}) : {{1}}/{{2}} réservés aux consignes à deux concepts')
+        out.append(dict(id=c['id'], textes=txt, strategie=c.get('strategie'), concepts=n, matieres=c.get('matieres') or [], statut=c.get('statut', 'brouillon')))
+    for m in cats:
+        if not any(not c['matieres'] or m in c['matieres'] for c in out if c['concepts'] == 1):
+            warnings.append(f'consignes.yml : aucune consigne à un concept pour la matière « {m} »')
+    return {'source': d.get('source'), 'strategies': strat, 'consignes': out}
+
 def gift(quiz):
     e = lambda s: re.sub(r'([~=#{}:])', r'\\\1', s)
     out = [f"$CATEGORY: $course$/{quiz['matiere']}/{quiz['id']}", '']
@@ -153,18 +184,19 @@ def main():
     terms = load_terms(cats, srcs)
     ids = {t['id'] for t in terms}
     quizzes = [q for q in (load_quiz(f, ids, cats) for f in sorted((ROOT / 'quiz').glob('*.md'))) if q]
+    defi = load_consignes(cats)
     for w in warnings: print('attention :', w)
     for l, n in missing.items():
         if n: print(f'info : {n} fiche(s) sans définition {l.upper()} (le site affiche le français)')
     for e in errors: print('ERREUR :', e)
     if errors: sys.exit(1)
-    print(f'{len(terms)} termes ({sum(1 for t in terms if t["sources"])} avec sources), {len(quizzes)} quiz, {sum(len(q["questions"]) for q in quizzes)} questions rédigées')
+    print(f'{len(terms)} termes ({sum(1 for t in terms if t["sources"])} avec sources), {len(quizzes)} quiz, {sum(len(q["questions"]) for q in quizzes)} questions rédigées, {len(defi["consignes"])} consignes de défi')
     if '--check' in sys.argv: return
     terms.sort(key=lambda t: t['fr'].lower())
     data = {'categories': cats, 'sources': srcs, 'termes': terms}
     DIST.mkdir(exist_ok=True); (DIST / 'exports').mkdir(exist_ok=True)
     page = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
-    page = page.replace('__DATA__', embed(data)).replace('__QUIZ__', embed(quizzes))
+    page = page.replace('__DATA__', embed(data)).replace('__QUIZ__', embed(quizzes)).replace('__DEFI__', embed(defi))
     (DIST / 'index.html').write_text(page, encoding='utf-8')
     (DIST / 'glossaire.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     (DIST / 'quiz.json').write_text(json.dumps(quizzes, ensure_ascii=False, indent=1), encoding='utf-8')

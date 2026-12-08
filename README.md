@@ -4,6 +4,15 @@ Glossaire et quiz de la formation en interactive media design (Eracom) : le voca
 
 Site : https://code.eracom-pedagogique.ch/glossaire-imd/
 
+## Construire en local
+
+```sh
+pip install pyyaml
+python3 scripts/build.py          # construit dist/
+python3 scripts/build.py --check  # vérifie seulement
+open dist/index.html              # le site marche aussi ouvert comme fichier
+```
+
 ## Contenu
 
 | Dossier | Contenu |
@@ -12,6 +21,7 @@ Site : https://code.eracom-pedagogique.ch/glossaire-imd/
 | `quiz/` | les quiz rédigés, au format cours-web (bonne réponse cochée `[x]`) |
 | `categories.yml` | les matières |
 | `sources.yml` | les ouvrages et sites cités dans les fiches |
+| `consignes.yml` | les cartes « consignes » du mode Défi |
 | `src/template.html` | le site (HTML, CSS et JavaScript dans un seul fichier) |
 | `scripts/build.py` | vérifie les données et construit `dist/` |
 
@@ -98,6 +108,29 @@ termes: [css-grid, flexbox, css]
 - `termes` : les `id` des fiches concernées ; le quiz apparaît alors dans « Questions liées » sur ces fiches.
 - Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Chaque question doit avoir au moins une bonne réponse cochée.
 
+## Modifier les consignes du mode Défi
+
+La page **Défi** (`#defi`) tire une carte concept (un terme du glossaire) et une carte consigne, d'après la méthode de R. Adragna (2016), citée en tête de `consignes.yml`. Chaque consigne :
+
+```yaml
+  - id: dessin                  # unique
+    strategie: double-codage    # une clé de « strategies » (en tête du fichier)
+    fr: "Dessine ce concept : un croquis, un schéma ou un pictogramme."
+    en: "Draw this concept: a sketch, a diagram or a pictogram."
+    de: "Zeichne diesen Begriff: eine Skizze, ein Schema oder ein Piktogramm."
+    statut: brouillon
+  - id: difference
+    strategie: comparaison
+    concepts: 2                 # deux concepts tirés : le texte contient {1} et {2}
+    fr: "Explique pourquoi {1} est différent de {2}."
+  - id: code
+    strategie: double-codage
+    matieres: [web]             # facultatif : consigne réservée aux termes de ces matières
+    fr: "Écris ou esquisse quelques lignes de code…"
+```
+
+Pour une comparaison, le second concept est pris d'abord dans « ne pas confondre » ou « voir aussi » du premier, sinon dans la même matière. Les cartes notées « à revoir » restent dans le navigateur de l'élève.
+
 ## Fichiers publiés
 
 En plus du site, la construction publie :
@@ -110,11 +143,4 @@ En plus du site, la construction publie :
 
 Pour une sélection de questions (rédigées ou automatiques) en GIFT, Kahoot ou Markdown, utiliser la page **Composer** du site.
 
-## Construire en local
 
-```sh
-pip install pyyaml
-python3 scripts/build.py          # construit dist/
-python3 scripts/build.py --check  # vérifie seulement
-open dist/index.html              # le site marche aussi ouvert comme fichier
-```

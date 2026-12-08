@@ -1,0 +1,144 @@
+# Cartes « consignes » du mode Défi (#defi) : on tire une carte concept (un terme du glossaire)
+# et une carte consigne, puis on applique la consigne au concept, à voix haute ou par écrit.
+# Méthode d'après la source ci-dessous (affichée sur la page Défi).
+#
+# Champs d'une consigne :
+#   id         identifiant unique (minuscules, tirets)
+#   fr         texte français (obligatoire) ; en, de : traductions (facultatives, sinon le français s'affiche)
+#   strategie  une clé de « strategies » ci-dessous
+#   concepts   1 (par défaut) ou 2 ; avec 2, le texte contient {1} et {2}, remplacés par les deux termes tirés
+#   matieres   facultatif : liste de clés de categories.yml ; la consigne n'est alors tirée
+#              que pour un concept de l'une de ces matières (sans ce champ : toutes les matières)
+#   statut     brouillon ou valide, comme les fiches
+# Allemand : orthographe suisse (ss, jamais ß).
+
+source:
+  auteurs: Adragna, R.
+  annee: 2016
+  titre: "Be Your Own Teacher: How to Study with Flashcards"
+  editeur: The Learning Scientists
+  url: https://www.learningscientists.org/blog/2016/2/20-1
+
+strategies:
+  rememoration: Remémoration
+  elaboration: Élaboration
+  exemple: Exemple concret
+  double-codage: Double codage
+  comparaison: Comparaison
+
+consignes:
+  # --- Consignes générales (d'après Adragna, 2016) ---
+  - id: scene-film
+    strategie: exemple
+    fr: "Décris une scène de film ou de série qui illustre ce concept."
+    en: "Describe a scene from a film or series that illustrates this concept."
+    de: "Beschreibe eine Szene aus einem Film oder einer Serie, die diesen Begriff veranschaulicht."
+    statut: brouillon
+  - id: animal
+    strategie: elaboration
+    fr: "Décris comment un animal pourrait illustrer ce concept."
+    en: "Describe how an animal could illustrate this concept."
+    de: "Beschreibe, wie ein Tier diesen Begriff veranschaulichen könnte."
+    statut: brouillon
+  - id: sans-mots-cles
+    strategie: rememoration
+    fr: "Explique ce concept sans utiliser son nom ni les mots-clés de sa définition."
+    en: "Explain this concept without using its name or the key words of its definition."
+    de: "Erkläre diesen Begriff, ohne seinen Namen oder die Schlüsselwörter seiner Definition zu verwenden."
+    statut: brouillon
+  - id: dessin
+    strategie: double-codage
+    fr: "Dessine ce concept : un croquis, un schéma ou un pictogramme."
+    en: "Draw this concept: a sketch, a diagram or a pictogram."
+    de: "Zeichne diesen Begriff: eine Skizze, ein Schema oder ein Piktogramm."
+    statut: brouillon
+  - id: vie-reelle
+    strategie: exemple
+    fr: "Donne un exemple tiré de la vie réelle."
+    en: "Give an example from real life."
+    de: "Nenne ein Beispiel aus dem echten Leben."
+    statut: brouillon
+  - id: enfant
+    strategie: rememoration
+    fr: "Explique ce concept à un enfant, ou à quelqu'un qui n'en a jamais entendu parler."
+    en: "Explain this concept to a child, or to someone who has never heard of it."
+    de: "Erkläre diesen Begriff einem Kind oder jemandem, der noch nie davon gehört hat."
+    statut: brouillon
+  - id: contraire
+    strategie: elaboration
+    fr: "Quel est le contraire de ce concept ? Explique ta réponse."
+    en: "What is the opposite of this concept? Explain your answer."
+    de: "Was ist das Gegenteil dieses Begriffs? Begründe deine Antwort."
+    statut: brouillon
+  - id: ma-vie
+    strategie: exemple
+    fr: "Décris une situation de ta propre vie qui illustre ce concept."
+    en: "Describe a situation from your own life that illustrates this concept."
+    de: "Beschreibe eine Situation aus deinem eigenen Leben, die diesen Begriff veranschaulicht."
+    statut: brouillon
+  - id: utilite
+    strategie: elaboration
+    fr: "Explique pourquoi il est utile de connaître ce concept dans ton futur métier."
+    en: "Explain why knowing this concept is useful in your future job."
+    de: "Erkläre, warum es in deinem zukünftigen Beruf nützlich ist, diesen Begriff zu kennen."
+    statut: brouillon
+
+  # --- Comparaisons (deux concepts) ---
+  - id: comparer
+    strategie: comparaison
+    concepts: 2
+    fr: "Compare {1} à {2} : qu'ont-ils en commun ?"
+    en: "Compare {1} with {2}: what do they have in common?"
+    de: "Vergleiche {1} mit {2}: Was haben sie gemeinsam?"
+    statut: brouillon
+  - id: difference
+    strategie: comparaison
+    concepts: 2
+    fr: "Explique pourquoi {1} est différent de {2}."
+    en: "Explain why {1} is different from {2}."
+    de: "Erkläre, warum {1} sich von {2} unterscheidet."
+    statut: brouillon
+  - id: lien
+    strategie: comparaison
+    concepts: 2
+    fr: "Imagine un projet où {1} et {2} interviennent tous les deux. Quel rôle joue chacun ?"
+    en: "Imagine a project where both {1} and {2} come into play. What role does each one play?"
+    de: "Stell dir ein Projekt vor, in dem {1} und {2} beide eine Rolle spielen. Welche Rolle hat jeder?"
+    statut: brouillon
+
+  # --- Consignes propres à une matière (propositions à relire) ---
+  - id: campagne
+    strategie: elaboration
+    matieres: [com]
+    fr: "Imagine une campagne pour une marque locale qui s'appuie sur ce concept."
+    en: "Imagine a campaign for a local brand that relies on this concept."
+    de: "Stell dir eine Kampagne für eine lokale Marke vor, die auf diesem Begriff aufbaut."
+    statut: brouillon
+  - id: affiche
+    strategie: exemple
+    matieres: [graph]
+    fr: "Cite une affiche, un logo ou une mise en page connue où l'on voit ce concept à l'œuvre."
+    en: "Name a well-known poster, logo or layout where this concept can be seen at work."
+    de: "Nenne ein bekanntes Plakat, Logo oder Layout, in dem dieser Begriff sichtbar wird."
+    statut: brouillon
+  - id: ecran-app
+    strategie: exemple
+    matieres: [uiux]
+    fr: "Décris un écran d'une application que tu utilises qui applique (ou néglige) ce concept."
+    en: "Describe a screen from an app you use that applies (or neglects) this concept."
+    de: "Beschreibe einen Screen einer App, die du nutzt, der diesen Begriff anwendet (oder vernachlässigt)."
+    statut: brouillon
+  - id: code
+    strategie: double-codage
+    matieres: [web]
+    fr: "Écris ou esquisse quelques lignes de code, ou un schéma, qui mettent ce concept en œuvre."
+    en: "Write or sketch a few lines of code, or a diagram, that put this concept into practice."
+    de: "Schreibe oder skizziere ein paar Zeilen Code oder ein Schema, die diesen Begriff umsetzen."
+    statut: brouillon
+  - id: plan-tournage
+    strategie: double-codage
+    matieres: [av]
+    fr: "Décris (ou dessine) un plan ou une prise de vue où ce concept joue un rôle."
+    en: "Describe (or draw) a shot where this concept plays a role."
+    de: "Beschreibe (oder zeichne) eine Einstellung oder Aufnahme, in der dieser Begriff eine Rolle spielt."
+    statut: brouillon
