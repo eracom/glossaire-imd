@@ -6,6 +6,9 @@ de: "Sichten"
 categories: [av]
 voir-aussi: [rush, montage]
 ne-pas-confondre: []
+sources:
+  - source: vallet-grammaire-cinema
+    citation-fr: "Regarder, lister et annoter la totalité des plans tournés (les rushes) afin de préparer le montage."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

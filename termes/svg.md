@@ -6,6 +6,10 @@ de: "SVG"
 categories: [web, graph]
 voir-aussi: [raster-vector, html]
 ne-pas-confondre: []
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Le SVG (Scalable Vector Graphics, « graphique vectoriel adaptable ») est un format de données ouvert servant à décrire des images vectorielles qui est basé sur une syntaxe de balisage. Il est particulièrement utilisé sur le Web, en remplacement des images matricielles (à base de pixels)."
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

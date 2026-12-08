@@ -6,6 +6,9 @@ de: "Serifenschrift / Groteskschrift"
 categories: [graph]
 voir-aussi: [kerning, gris-typographique]
 ne-pas-confondre: []
+sources:
+  - source: aiga-curriculum
+    citation-en: "Serif: a small decorative line added as embellishment to the basic form of a character."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

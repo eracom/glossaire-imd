@@ -6,6 +6,8 @@ de: "RGB"
 categories: [graph, web, av]
 voir-aussi: [color-theory, colorimetrie]
 ne-pas-confondre: [cmjn]
+sources:
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

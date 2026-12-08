@@ -6,6 +6,9 @@ de: "ISO"
 categories: [av]
 voir-aussi: [nombre-f, diaphragme]
 ne-pas-confondre: []
+sources:
+  - source: buhler-photographie
+    citation-fr: "Plus la valeur ISO est élevée et plus le capteur est sensible à la lumière. Une petite valeur ISO (100, 200) correspond donc à une faible sensibilité, alors qu’une grande valeur ISO (3200, 6400) à une forte sensibilité."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

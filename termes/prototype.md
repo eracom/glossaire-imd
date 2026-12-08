@@ -6,6 +6,9 @@ de: "Prototyp"
 categories: [uiux]
 voir-aussi: [prototype-basse-def, prototype-haute-def, prototype-interactif]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "Il se distingue du wireframe en simulant le fonctionnement avec des données fictives ou réelles."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

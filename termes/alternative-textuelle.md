@@ -6,6 +6,9 @@ de: "Alternativtext"
 categories: [web, uiux]
 voir-aussi: [accessibilite, seo, html]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "Contenu fourni comme alternative aux ressources non textuelles (images, boutons graphiques...) et qui sera utilisé par le navigateur ou l'aide technique quand ces ressources ne peuvent pas être restituées."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

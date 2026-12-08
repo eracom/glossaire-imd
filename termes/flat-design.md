@@ -6,6 +6,10 @@ de: "Flat Design"
 categories: [uiux, graph]
 voir-aussi: [affordance]
 ne-pas-confondre: [skeuomorphisme]
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Le flat design est un paradigme esthétique normatif adopté par Microsoft (ModernUI), Google (Material Design) ou Apple à partir des années 2010. Il regroupe des interfaces graphiques utilisateurs comprenant des aplats de couleurs vives, des formes abstraites et des polices de caractères linéales. Il s’oppose aux interfaces pouvant relever du skeuomorphisme, c’est-à-dire de la simulation numérique d’objets physiques."
+  - source: qualite-web
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

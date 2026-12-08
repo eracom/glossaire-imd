@@ -6,6 +6,8 @@ de: "Kontrastverhältnis"
 categories: [uiux, web, graph]
 voir-aussi: [accessibilite, color-theory]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

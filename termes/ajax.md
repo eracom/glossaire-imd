@@ -6,6 +6,9 @@ de: "AJAX"
 categories: [web]
 voir-aussi: [api, optimisation-attente, web-app]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "Utilisation de JavaScript pour la gestion des requêtes, permettant d'optimiser la gestion des contenus dynamiques en limitant les échanges client/serveur à la seule partie concernée de la page."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

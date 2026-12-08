@@ -6,6 +6,11 @@ de: "Suchmaschinenoptimierung (SEO)"
 categories: [com, web]
 voir-aussi: [alternative-textuelle, html]
 ne-pas-confondre: [sem]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "SEO is the internet marketing practice of optimizing a website so that it’s more likely to show up in unpaid search results (e.g. it’s one of the first sites to appear when you Google a related topic)."
+  - source: qualite-web
+    citation-fr: "Techniques visant à améliorer la visibilité d'un site web en le soumettant aux moteurs de recherche et en optimisant son positionnement (ranking) grâce aux techniques du référencement naturel."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

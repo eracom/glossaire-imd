@@ -6,6 +6,9 @@ de: "Impressionen"
 categories: [com]
 voir-aussi: []
 ne-pas-confondre: [engagement]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Impressions are the number of times an online ad, article, video, or other piece of content has been “fetched” (or requested) from it’s source. Whenever social media content shows up in your web browser, it’s been fetched from its web server, and you’ve just helped make an impression."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

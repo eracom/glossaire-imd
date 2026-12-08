@@ -6,6 +6,16 @@ de: "Ausgefressene Lichter / abgesoffene Schatten"
 categories: [av]
 voir-aussi: [hdr, raw, iso]
 ne-pas-confondre: []
+sources:
+  - source: vallet-grammaire-cinema
+    entree: "Basses lumières, noir bouché"
+    citation-fr: "Correspond à des zones de l'image où il y a peu de lumière et dans lesquelles les détails ne sont plus guère visibles. Analogue à la sous-exposition."
+  - source: taylor-photo
+    entree: "Basses lumières, noir bouché"
+    citation-fr: "Résulte d'avoir autorisé trop peu de lumière à atteindre le capteur pendant la prise de vue."
+  - source: vallet-grammaire-cinema
+    entree: "Hautes lumières, blanc cramé"
+    citation-fr: "Zones de l'image très ou trop éclairées et dans lesquelles les détails ont disparu. On dit que l'image est «cramée». Analogue à la surexposition."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,9 @@ de: "Steadicam"
 categories: [av]
 voir-aussi: []
 ne-pas-confondre: [gimbal]
+sources:
+  - source: vallet-grammaire-cinema
+    citation-fr: "Système de suspension hydraulique sur lequel on fixe la caméra et attaché par un harnais à l'opérateur. Permet, en éliminant les vibrations et l'instabilité de l'image, de faire des mouvements fluides en caméra portée."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

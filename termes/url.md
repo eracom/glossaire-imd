@@ -6,6 +6,9 @@ de: "URL"
 categories: [web]
 voir-aussi: [hosting]
 ne-pas-confondre: [domain-name]
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Une URL (Uniform Resource Locator, « localisateur uniforme de ressource ») désigne l’adresse Web permettant à un navigateur Web de localiser une ressource en ligne (fichier, image, page Web, etc.). Formalisé par Tim Berners-Lee au début des années 1990, le protocole permettant aux URL de fonctionner est une des inventions à la base du World Wide Web."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,9 @@ de: "Suchmaschinenmarketing (SEM)"
 categories: [com, web]
 voir-aussi: []
 ne-pas-confondre: [seo]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "SEM describes the use of paid advertising (such as brief copy, product listings, and video clips) on search engines (Google, Yahoo, Bing) in order to drive user traffic to your website."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

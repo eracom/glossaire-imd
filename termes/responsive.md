@@ -6,6 +6,9 @@ de: "Responsive Webdesign"
 categories: [web, uiux]
 voir-aussi: [breakpoint, mobile-first, viewport, flexbox]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,9 @@ de: "Breakpoint"
 categories: [web, uiux]
 voir-aussi: [responsive, mobile-first, viewport]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "En responsive design, palier à partir duquel le rendu affiché d'une page web bascule d'un ensemble de styles CSS à un autre."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

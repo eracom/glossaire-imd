@@ -6,6 +6,9 @@ de: "Brainstorming"
 categories: [com]
 voir-aussi: [sketching, mood-board]
 ne-pas-confondre: []
+sources:
+  - source: fundamentals-interactive-design
+    citation-en: "A tool for opening up a free-association discussion for ideas."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,11 @@ de: "Wireframe"
 categories: [uiux]
 voir-aussi: [prototype-basse-def, sketching, sitemap]
 ne-pas-confondre: []
+sources:
+  - source: fundamentals-interactive-design
+    citation-en: "A form of rough layout that shows the interactive content and flow of the navigation in a product."
+  - source: drouillat-design-interactif
+    citation-fr: "L'interface filaire offre une vue schématique du contenu et des éléments d'interface tels qu'ils apparaissent sur les modèles de page d'un site Web, d'une application mobile ou desktop."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

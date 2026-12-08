@@ -6,6 +6,9 @@ de: "Verkaufstrichter"
 categories: [com]
 voir-aussi: [aida, call-to-action, user-journey]
 ne-pas-confondre: []
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "A sales funnel is an internet marketing method where potential customers are led through a series of events or actions that can be mapped out in the shape of funnel. The broadest level at the top of the funnel involves drawing users to your website, after which they move down the funnel where they’re offered services or resources if they sign up for your email list, until eventually they move to the bottom of the funnel and become a paying customer."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

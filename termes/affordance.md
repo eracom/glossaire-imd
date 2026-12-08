@@ -6,6 +6,9 @@ de: "Affordanz"
 categories: [uiux]
 voir-aussi: [decouvrabilite, skeuomorphisme, flat-design]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "Capacité d'un système ou d'un élément d'une interface à suggérer sa propre utilisation de manière intuitive."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

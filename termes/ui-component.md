@@ -6,6 +6,9 @@ de: "UI-Komponente"
 categories: [uiux, web]
 voir-aussi: [design-system, styleguide, modal, breadcrumb]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
+    citation-fr: "Elément interactif de base d'une interface graphique: menus, onglets, barre de progression, fenêtre de dialogue, infobulle, accordéon, arborescence, datepicker, etc. Les composants d'interfaces web reposent sur les technologies HTML, CSS et JavaScript."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

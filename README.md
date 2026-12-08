@@ -11,6 +11,7 @@ Site : https://code.eracom-pedagogique.ch/glossaire-imd/
 | `termes/` | une fiche Markdown par terme (source à éditer) |
 | `quiz/` | les quiz rédigés, au format cours-web (bonne réponse cochée `[x]`) |
 | `categories.yml` | les matières |
+| `sources.yml` | les ouvrages et sites cités dans les fiches |
 | `src/template.html` | le site (HTML, CSS et JavaScript dans un seul fichier) |
 | `scripts/build.py` | vérifie les données et construit `dist/` |
 
@@ -48,6 +49,23 @@ Der vertikale Abstand zwischen zwei Textzeilen…
 - Allemand : orthographe suisse (ss, pas de ß).
 - `note` (facultatif) : un point à vérifier, affiché sur la fiche.
 - « ne pas confondre » est rendu réciproque automatiquement.
+- `sources` (facultatif) : les ouvrages qui traitent du terme, avec leur définition citée telle quelle (voir ci-dessous).
+
+## Sources
+
+Les ouvrages sont décrits une fois dans `sources.yml` (clé → `sigle`, `auteurs`, `titre`, `editeur`, `annee`, `url`). Une source sans `titre` s'affiche « à identifier ».
+
+Dans une fiche, chaque source citée renvoie à une clé de `sources.yml`, avec si on l'a la définition de l'ouvrage, mot pour mot, dans sa langue (`citation-fr`, `citation-en` ou `citation-de`) et, si utile, le nom de l'entrée dans l'ouvrage :
+
+```yaml
+sources:
+  - source: qualite-web
+    entree: "Arborescence du site"
+    citation-fr: "Organisation apparente des pages du site…"
+  - source: portfolio-munn        # traité dans l'ouvrage, sans citation
+```
+
+Les citations s'affichent sous la définition, dans la rubrique « Sources » de la fiche ; la page `#sources` liste tous les ouvrages et leurs termes. Notre définition reste rédigée par nous : les citations la complètent, elles ne la remplacent pas.
 
 Les fiches peuvent s'éditer directement sur github.com (crayon ✎) : le site se met à jour tout seul une ou deux minutes après chaque modification sur `main` (suivi dans l'onglet **Actions**). Si la construction échoue, le journal de l'étape « python3 scripts/build.py » indique le fichier en cause.
 

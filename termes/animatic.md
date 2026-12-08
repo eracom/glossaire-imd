@@ -6,6 +6,11 @@ de: "Animatic"
 categories: [av]
 voir-aussi: [storyboard, motion-design]
 ne-pas-confondre: []
+sources:
+  - source: fondamentaux-design-interactif
+    citation-fr: "Storyboard animé. Il s'agit de l'étape suivant le storyboard statique. Une animatique permet à l'équipe de voir comment le mouvement et le timing du projet se décomposent."
+  - source: fundamentals-interactive-design
+    citation-en: "An animated storyboard. This is the next stage on from a static storyboard. An animatic allows the team to see how the motion and timing of the piece will work."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

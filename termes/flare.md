@@ -6,6 +6,9 @@ de: "Blendenfleck (Lens Flare)"
 categories: [av]
 voir-aussi: [diaphragme]
 ne-pas-confondre: []
+sources:
+  - source: langford-advanced-photography
+    citation-en: "Unwanted light, scattered or reflected within lens or camera/enlarger body. Causes flare patches, degrades shadow detail."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

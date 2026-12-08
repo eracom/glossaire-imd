@@ -6,6 +6,9 @@ de: "Unterschneidung"
 categories: [graph]
 voir-aussi: [serif-sans-serif]
 ne-pas-confondre: [interlettrage]
+sources:
+  - source: aiga-curriculum
+    citation-en: "adjusting the space between pairs of letters so the space between the letters is visually balanced."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

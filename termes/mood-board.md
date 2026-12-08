@@ -6,6 +6,13 @@ de: "Moodboard"
 categories: [com, graph, uiux]
 voir-aussi: [brief, charte-graphique]
 ne-pas-confondre: []
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Mood boards are collections of content (images, materials, pieces of text) used to represent the visual style of a website—or any creative project— (color palette, images, icons, and fonts) in pre-production. The style represented on a mood board is then translated into digital form by visual designers."
+  - source: portfolio-munn
+    citation-fr: "Planche d'images et de matières dont le but est d'aider à la détermination des choix stylistiques dans un projet."
+  - source: drouillat-design-interactif
+    citation-fr: "Collage composé de photographies, de formes, de couleurs, de matières ou d'éléments graphiques pour communiquer les inspirations et les orientations graphiques d'un projet."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

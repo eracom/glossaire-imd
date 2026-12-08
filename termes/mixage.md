@@ -6,6 +6,9 @@ de: "Tonmischung"
 categories: [av]
 voir-aussi: [post-production, montage]
 ne-pas-confondre: []
+sources:
+  - source: vallet-grammaire-cinema
+    citation-fr: "Opération intervenant en fin de postproduction et destinée à lier entre eux tous les sons, y compris la musique, afin d'obtenir la bande son du film. Effectué par un ingénieur du son spécialiste du mixage."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

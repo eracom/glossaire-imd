@@ -6,6 +6,10 @@ de: "RAW"
 categories: [av, graph]
 voir-aussi: [etalonnage, lossy-lossless, hdr]
 ne-pas-confondre: []
+sources:
+  - source: taylor-photo
+    citation-fr: "Format de fichier dans lequel les données brutes transmises par le capteur sont enregistrées sans que des corrections irréversibles n'y soient appliquées."
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

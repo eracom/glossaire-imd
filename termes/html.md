@@ -6,6 +6,11 @@ de: "HTML"
 categories: [web]
 voir-aussi: [accessibilite, seo]
 ne-pas-confondre: [css]
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Acronyme d’HyperText Markup Language, le HTML est un langage de description de données structuré en balises, conçu pour décrire le contenu d’une page Web. Il s’agit de l’une des trois inventions, avec HTTP (HyperText Transfert Protocol) et URL (Uniform Resource Locator) qui ont permis l’existence du Web."
+  - source: portfolio-munn
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

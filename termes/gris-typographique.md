@@ -6,6 +6,8 @@ de: "Grauwert"
 categories: [graph]
 voir-aussi: [interlignage, interlettrage, justification]
 ne-pas-confondre: []
+sources:
+  - source: portfolio-munn
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

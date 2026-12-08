@@ -6,6 +6,13 @@ de: "Nutzererlebnis (UX)"
 categories: [uiux]
 voir-aussi: [user-research, user-journey]
 ne-pas-confondre: [user-interface]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "UX describes the emotions, attitudes, and ease-of-use a person has when using a product or service. UX Design is the practice of using design to improve communication between a product and its user in order to enhance the user’s overall experience."
+  - source: portfolio-munn
+    citation-fr: "Discipline de design qui s'attache plutôt à la création et la gestion de l'expérience de l'utilisateur confronté à des produits ou des services qu'à leur apparence."
+  - source: fondamentaux-design-interactif
+    citation-fr: "Se concentre sur l'expérience utilisateur en fonction de la pertinence culturelle, la facilité d'utilisation, l'efficacité et la valeur du design pour l'utilisateur."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

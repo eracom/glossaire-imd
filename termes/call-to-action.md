@@ -6,6 +6,11 @@ de: "Handlungsaufforderung (CTA)"
 categories: [com, uiux]
 voir-aussi: [aida, ab-testing]
 ne-pas-confondre: []
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "A call to action is the text, banner, form, or image on a web page (or email) asking a visitor to literally take an action—read more content, join an email list, sign up for a webinar, buy a product, etc. CTAs are a marketing tool that converts web users into leads for businesses."
+  - source: qualite-web
+    citation-fr: "Bouton affiché dans la page web, conçu de manière à inciter l'utilisateur à réaliser une action (par exemple, l'ajout d'un produit au panier, l'inscription à un service, etc.)."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

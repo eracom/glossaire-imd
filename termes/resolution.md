@@ -6,6 +6,10 @@ de: "Auflösung"
 categories: [graph, web, av]
 voir-aussi: [pixel, raster-vector, viewport]
 ne-pas-confondre: []
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Resolution is the number of pixels that can be shown on a device’s display. As with PPI, the higher the resolution on a display the more pixels can be shown, making images and texts sharper."
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

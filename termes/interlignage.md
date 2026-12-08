@@ -6,6 +6,9 @@ de: "Zeilenabstand"
 categories: [graph, web]
 voir-aussi: [gris-typographique, grid-system]
 ne-pas-confondre: [interlettrage]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Leading is the vertical distance between lines of text on a website."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

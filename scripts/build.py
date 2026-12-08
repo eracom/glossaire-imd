@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Construit le site Glossaire IMD.
 
-Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives) et quiz/*.md (format cours-web avec [x]),
+Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives), sources.yml (ouvrages cités dans les fiches)
+et quiz/*.md (format cours-web avec [x]),
 vérifie les données, puis écrit dans dist/ :
   - index.html          le site complet (données intégrées, fonctionne aussi en file://)
   - glossaire.json      toutes les fiches
@@ -17,6 +18,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 STATUTS = {'brouillon', 'valide'}
+RESERVED = {'quiz', 'composer', 'sources'}   # ancres du site, interdites comme id de terme
 LANGS = ['fr', 'en', 'de']          # le français est la langue de référence, obligatoire
 errors, warnings = [], []
 missing = {l: 0 for l in LANGS[1:]}
@@ -39,7 +41,29 @@ def front_matter(path):
         errors.append(f'{path.name} : en-tête --- manquant'); return {}, ''
     return yaml.safe_load(m.group(1)) or {}, m.group(2).strip()
 
-def load_terms(cats):
+SOURCE_KEYS = {'source', 'entree', 'citation-fr', 'citation-en', 'citation-de'}
+
+def load_sources():
+    src = yaml.safe_load((ROOT / 'sources.yml').read_text(encoding='utf-8')) or {}
+    for k, s in src.items():
+        if not isinstance(s, dict) or not s.get('sigle'): errors.append(f'sources.yml : « {k} » sans sigle')
+    todo = sorted(k for k, s in src.items() if isinstance(s, dict) and not s.get('titre'))
+    if todo: print(f'info : {len(todo)} source(s) sans titre, affichées « à identifier » : {", ".join(todo)}')
+    return src
+
+def term_sources(fm, fname, srcs):
+    out = []
+    for i, r in enumerate(fm.get('sources') or [], 1):
+        if isinstance(r, str): r = {'source': r}
+        if not isinstance(r, dict) or not r.get('source'):
+            errors.append(f'{fname} : sources n° {i} sans champ « source »'); continue
+        for k in set(r) - SOURCE_KEYS: errors.append(f'{fname} : sources n° {i}, champ « {k} » inconnu (attendu : {", ".join(sorted(SOURCE_KEYS))})')
+        if r['source'] not in srcs: errors.append(f'{fname} : source « {r["source"]} » absente de sources.yml'); continue
+        cit = {l: str(r[f'citation-{l}']).strip() for l in LANGS if r.get(f'citation-{l}')}
+        out.append(dict(source=r['source'], entree=r.get('entree'), citations=cit))
+    return out
+
+def load_terms(cats, srcs):
     terms = []
     for f in sorted((ROOT / 'termes').glob('*.md')):
         fm, body = front_matter(f)
@@ -49,9 +73,10 @@ def load_terms(cats):
         t = dict(id=fm.get('id'), fr=fm.get('fr'), en=fm.get('en', ''), de=fm.get('de', ''),
                  categories=fm.get('categories') or [], voir=fm.get('voir-aussi') or [],
                  confondre=fm.get('ne-pas-confondre') or [], statut=statuts.get('fr', 'brouillon'),
-                 note=fm.get('note'), definition=defs.get('fr', ''), defs=defs, statuts=statuts)
+                 note=fm.get('note'), sources=term_sources(fm, f.name, srcs), definition=defs.get('fr', ''), defs=defs, statuts=statuts)
         for l in LANGS[1:]:
             if not defs.get(l): missing[l] += 1
+        if t['id'] in RESERVED: errors.append(f'{f.name} : id « {t["id"]} » réservé par le site ({", ".join(sorted(RESERVED))})')
         if t['id'] != f.stem: errors.append(f'{f.name} : id « {t["id"]} » différent du nom de fichier')
         for k in ('fr', 'definition'):
             if not t[k]: errors.append(f'{f.name} : champ « {k} » vide')
@@ -124,7 +149,8 @@ def embed(obj):
 
 def main():
     cats = yaml.safe_load((ROOT / 'categories.yml').read_text(encoding='utf-8'))
-    terms = load_terms(cats)
+    srcs = load_sources()
+    terms = load_terms(cats, srcs)
     ids = {t['id'] for t in terms}
     quizzes = [q for q in (load_quiz(f, ids, cats) for f in sorted((ROOT / 'quiz').glob('*.md'))) if q]
     for w in warnings: print('attention :', w)
@@ -132,10 +158,10 @@ def main():
         if n: print(f'info : {n} fiche(s) sans définition {l.upper()} (le site affiche le français)')
     for e in errors: print('ERREUR :', e)
     if errors: sys.exit(1)
-    print(f'{len(terms)} termes, {len(quizzes)} quiz, {sum(len(q["questions"]) for q in quizzes)} questions rédigées')
+    print(f'{len(terms)} termes ({sum(1 for t in terms if t["sources"])} avec sources), {len(quizzes)} quiz, {sum(len(q["questions"]) for q in quizzes)} questions rédigées')
     if '--check' in sys.argv: return
     terms.sort(key=lambda t: t['fr'].lower())
-    data = {'categories': cats, 'termes': terms}
+    data = {'categories': cats, 'sources': srcs, 'termes': terms}
     DIST.mkdir(exist_ok=True); (DIST / 'exports').mkdir(exist_ok=True)
     page = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
     page = page.replace('__DATA__', embed(data)).replace('__QUIZ__', embed(quizzes))

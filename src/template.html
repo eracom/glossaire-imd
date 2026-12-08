@@ -61,7 +61,7 @@ h1 a{text-decoration:none}
    </div>
    <span class="draft" id="drafts"></span>
   </div>
-  <nav class="views" aria-label="Vues"><a href="#" data-v="defs">Définitions</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#composer" data-v="composer">Composer</a></nav>
+  <nav class="views" aria-label="Vues"><a href="#" data-v="defs">Définitions</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#composer" data-v="composer">Composer</a><a href="#sources" data-v="sources">Sources</a></nav>
   <div class="search" id="searchbar">
    <input id="q" type="search" placeholder="Chercher un terme, en français, anglais ou allemand…" aria-label="Chercher" autocomplete="off">
    <div class="lang" role="group" aria-label="Langue des entrées">
@@ -127,6 +127,13 @@ a.chip:hover,button.chip:hover{border-color:var(--ink)}
 .soon{color:var(--mute);font-size:14px}
 .qlinks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .qlinks a{text-decoration:none}.qlinks a:hover{text-decoration:underline}
+.srcs{margin-top:34px;max-width:62ch}
+.srcs h3{font-size:13px;color:var(--mute);margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.srcs h3 a{font-weight:400}
+.cite{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--line)}
+.cite blockquote{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55}
+.cite figcaption,.also{font-size:14px;color:var(--mute);margin-top:4px}
+.tbd{color:var(--draft)}
 @media(max-width:820px){.card{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="v-fiche" class="view fiche wrap" aria-live="polite"></section>
@@ -196,6 +203,17 @@ h3.sec{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 10px}
 <section id="v-composer" class="view comp wrap"></section>
 
 <style>
+.biblio{padding-block:28px 72px}
+.biblio h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px;font-weight:800}
+.biblio .lead{max-width:62ch}
+.bib{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:22px}
+.bib li{border-top:1px solid var(--line);padding-top:14px}
+.bib .ref{font-size:18px;margin:0 0 8px}
+.bib .ref small{color:var(--mute);font-size:14px;margin-left:8px}
+</style>
+<section id="v-sources" class="view biblio wrap"></section>
+
+<style>
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
 </style>
 <footer><div class="wrap">Glossaire IMD · Eracom. Les fiches marquées « brouillon » sont un premier jet à relire ; les questions marquées « automatique » sont générées à partir du glossaire.</div></footer>
@@ -206,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 {
 const D = JSON.parse(document.getElementById('data').textContent);
 const QZ = JSON.parse(document.getElementById('quizzes').textContent);
-const T = D.termes, C = D.categories, BY = Object.fromEntries(T.map(t => [t.id, t]));
+const T = D.termes, C = D.categories, S = D.sources || {}, BY = Object.fromEntries(T.map(t => [t.id, t]));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -230,6 +248,29 @@ const dots = t => '<span class="dots">' + t.categories.map(c => `<i class="dot" 
 const letterOf = t => { const L = norm(name(t)).replace(/[^a-z]/g, '')[0]; return L ? L.toUpperCase() : '#'; };
 const firstSentence = s => { const m = s.match(/^.{40,}?[.!?](?=\s|$)/); return m ? m[0] : s; };
 const bestKey = id => 'best-' + id;
+const refText = s => s.titre ? `${s.auteurs ? s.auteurs + ' ' : ''}(${s.annee || 's. d.'}). ${s.titre}.${s.editeur ? ' ' + s.editeur + '.' : ''}${s.url ? ' ' + s.url : ''}` : `Source « ${s.sigle} » (à identifier)`;
+const refHtml = s => s.titre ? `${s.auteurs ? esc(s.auteurs) + ' ' : ''}(${esc(s.annee || 's. d.')}). <i>${esc(s.titre)}</i>.${s.editeur ? ' ' + esc(s.editeur) + '.' : ''}${s.url ? ` <a href="${esc(s.url)}" rel="noopener">En ligne</a>` : ''}`
+  : `<span class="tbd">Source « ${esc(s.sigle)} » (à identifier)</span>`;
+function sourcesHtml(t) {
+  if (!t.sources.length) return '';
+  const cites = [], also = [];
+  for (const r of t.sources) {
+    const ls = Object.keys(r.citations).sort((a, b) => (b === lang) - (a === lang));
+    if (!ls.length) { if (!also.includes(r.source)) also.push(r.source); continue; }
+    for (const l of ls) cites.push({ r, l });
+  }
+  cites.sort((a, b) => (b.l === lang) - (a.l === lang));
+  return `<section class="srcs"><h3>Sources <a href="#sources">Toutes les sources</a></h3>
+   ${cites.map(({ r, l }) => `<figure class="cite"><blockquote lang="${l}">« ${esc(r.citations[l])} »</blockquote>
+     <figcaption>${refHtml(S[r.source])}${r.entree ? ` · entrée « ${esc(r.entree)} »` : ''}${l !== lang ? ` · ${l.toUpperCase()}` : ''}</figcaption></figure>`).join('')}
+   ${also.length ? `<p class="also">${cites.length ? 'Également traité dans' : 'Traité dans'} : ${also.map(k => refHtml(S[k])).join(' ; ')}</p>` : ''}</section>`;
+}
+function drawSources() {
+  const keys = Object.keys(S).sort((a, b) => (!S[a].titre) - (!S[b].titre) || refText(S[a]).localeCompare(refText(S[b])));
+  const used = k => T.filter(t => t.sources.some(r => r.source === k)).sort((a, b) => norm(name(a)).localeCompare(norm(name(b))));
+  $('#v-sources').innerHTML = `<h2>Sources</h2><p class="lead">Les ouvrages et sites qui traitent des termes du glossaire. Sur chaque fiche, la rubrique « Sources » reprend leurs définitions, citées telles quelles, à côté de la nôtre.</p>
+   <ul class="bib">${keys.map(k => { const u = used(k); return `<li><p class="ref">${refHtml(S[k])}<small>${u.length ? u.length + ' terme' + (u.length > 1 ? 's' : '') : 'aucun terme lié pour l\'instant'}</small></p><div class="chips">${u.map(t => chip(t.id)).join('')}</div></li>`; }).join('')}</ul>`;
+}
 
 /* ---------- questions ---------- */
 function seeded(str) { let h = 1779033703; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 3432918353); return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
@@ -347,6 +388,7 @@ function drawFiche(t) {
      ${fallback(t) ? `<p class="note" style="margin:0 0 14px">Pas encore traduit en ${LNAME[lang]} : définition française affichée.</p>` : ''}
      <p class="def" lang="${fallback(t) ? 'fr' : lang}">${esc(dl(t))}</p>
      ${t.note ? `<p class="note"><b>À vérifier :</b> ${esc(t.note)}</p>` : ''}
+     ${sourcesHtml(t)}
      <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><button class="btn" id="cp-link">Copier le lien</button><button class="btn" id="cp-md">Copier en Markdown</button><span id="cp-ok" class="soon" role="status"></span></div>
     </article>
     <aside class="side" style="--c:var(--${t.categories[0]})">
@@ -361,7 +403,7 @@ function drawFiche(t) {
    </div>
    <nav class="pn">${prev ? `<a href="#${esc(prev.id)}"><small>← Précédent</small>${esc(name(prev))}</a>` : '<span></span>'}${next ? `<a href="#${esc(next.id)}" style="text-align:right"><small>Suivant →</small>${esc(name(next))}</a>` : ''}</nav>`;
   $('#cp-link').onclick = () => copy(location.href, 'Lien copié', '#cp-ok');
-  $('#cp-md').onclick = () => copy(`**${t.fr}** (EN : ${t.en} · DE : ${t.de})\n\n${t.defs.fr}\n` + ['en', 'de'].filter(l => t.defs[l]).map(l => `\n## ${l.toUpperCase()}\n\n${t.defs[l]}\n`).join(''), 'Markdown copié', '#cp-ok');
+  $('#cp-md').onclick = () => copy(`**${t.fr}** (EN : ${t.en} · DE : ${t.de})\n\n${t.defs.fr}\n` + ['en', 'de'].filter(l => t.defs[l]).map(l => `\n## ${l.toUpperCase()}\n\n${t.defs[l]}\n`).join('') + (t.sources.length ? `\nSources : ${[...new Set(t.sources.map(r => r.source))].map(k => refText(S[k])).join(' ; ')}\n` : ''), 'Markdown copié', '#cp-ok');
   $('#v-fiche').querySelectorAll('button.chip').forEach(b => b.onclick = () => { setCat(b.dataset.c); go(''); });
 }
 function copy(s, m, where) {
@@ -521,11 +563,11 @@ function showExport(f) {
 let view = 'defs';
 function show(v) {
   view = v;
-  for (const id of ['defs', 'fiche', 'quiz', 'run', 'composer']) $('#v-' + id).classList.toggle('on', id === v);
+  for (const id of ['defs', 'fiche', 'quiz', 'run', 'composer', 'sources']) $('#v-' + id).classList.toggle('on', id === v);
   const nav = v === 'run' ? 'quiz' : v === 'fiche' ? 'defs' : v;
   document.querySelectorAll('.views a').forEach(a => a.dataset.v === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('#searchbar').style.display = v === 'run' ? 'none' : ''; $('#q').style.display = v === 'quiz' ? 'none' : '';
-  $('#tabs').style.display = v === 'run' ? 'none' : '';
+  $('#searchbar').style.display = v === 'run' || v === 'sources' ? 'none' : ''; $('#q').style.display = v === 'quiz' ? 'none' : '';
+  $('#tabs').style.display = v === 'run' || v === 'sources' ? 'none' : '';
   $('#q').placeholder = v === 'composer' ? 'Chercher une question, une réponse ou un terme…' : 'Chercher un terme, en français, anglais ou allemand…';
 }
 function go(h) { if (h) location.hash = h; else if (location.hash) { history.pushState('', '', location.pathname + location.search); route(); } }
@@ -533,6 +575,7 @@ function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (BY[id]) { show('fiche'); drawFiche(BY[id]); document.title = name(BY[id]) + ' · Glossaire IMD'; scrollTo(0, 0); return; }
   if (id === 'quiz') { show('quiz'); drawQuizHome(); document.title = 'Quiz · Glossaire IMD'; return; }
+  if (id === 'sources') { show('sources'); drawSources(); document.title = 'Sources · Glossaire IMD'; scrollTo(0, 0); return; }
   if (id === 'composer') { show('composer'); drawComposer(); document.title = 'Composer · Glossaire IMD'; return; }
   if (id.startsWith('quiz-') || id.startsWith('test-')) { const r = buildRun(id); if (r && r.qs.length) { run = r; show('run'); startScreen(r); document.title = r.title + ' · Glossaire IMD'; scrollTo(0, 0); return; } }
   show('defs'); document.title = 'Glossaire IMD';

@@ -6,6 +6,11 @@ de: "Creative Commons"
 categories: [com, web]
 voir-aussi: [open-source]
 ne-pas-confondre: []
+sources:
+  - source: fondamentaux-design-interactif
+    citation-fr: "Structure de droit d'utilisation et de propriété intellectuelle qui favorise le partage dans le but explicite du remixage, du partage et de la redistribution. Comporte certaines restrictions commerciales."
+  - source: fundamentals-interactive-design
+    citation-en: "A copyright and license structure that favours sharing of services and products for the explicit use of remixing, sharing and distributing. There are some commercial restrictions."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

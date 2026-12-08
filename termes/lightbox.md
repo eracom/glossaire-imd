@@ -6,6 +6,9 @@ de: "Lightbox"
 categories: [uiux, web]
 voir-aussi: []
 ne-pas-confondre: [modal]
+sources:
+  - source: portfolio-munn
+    citation-fr: "Sur le web, système où des vignettes d'images sont affichées en grand sous une forme modale, suite à un clic sur une vignette de départ."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

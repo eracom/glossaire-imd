@@ -6,6 +6,9 @@ de: "Blocksatz"
 categories: [graph, web]
 voir-aussi: [gris-typographique]
 ne-pas-confondre: []
+sources:
+  - source: aiga-curriculum
+    citation-en: "Justified alignment: type that is aligned on both the left and right sides."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

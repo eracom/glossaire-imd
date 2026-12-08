@@ -6,6 +6,9 @@ de: "Benutzeroberfläche (UI)"
 categories: [uiux]
 voir-aussi: [ui-component, styleguide]
 ne-pas-confondre: [user-experience]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "User interface includes all the parts of a website, app, computer, smartphone, etc. that the user can manipulate and interact with. Display and touch screens, website menus, keyboards, your cursor—these are all part of a user interface."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

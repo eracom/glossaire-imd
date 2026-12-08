@@ -6,6 +6,8 @@ de: "Favicon"
 categories: [web, graph]
 voir-aussi: [svg]
 ne-pas-confondre: []
+sources:
+  - source: qualite-web
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

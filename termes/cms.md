@@ -6,6 +6,11 @@ de: "CMS (Content-Management-System)"
 categories: [web]
 voir-aussi: [front-back-end, hosting, open-source]
 ne-pas-confondre: []
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Un CMS (Content Management System) est un type de programme permettant de saisir et d’afficher des données d’un site Web. Il est généralement installé sur un serveur d’hébergement et permet ensuite d’entrer des contenus à travers une interface d’administration (back end) qui sont, la plupart du temps, stockés dans une base de données puis accessible dans le navigateur Web."
+  - source: qualite-web
+    citation-fr: "Application permettant la conception, la production et la mise à jour d'un site web ou d'un service en ligne."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

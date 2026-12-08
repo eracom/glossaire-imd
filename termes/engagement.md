@@ -6,6 +6,9 @@ de: "Engagement"
 categories: [com]
 voir-aussi: [call-to-action]
 ne-pas-confondre: [impressions]
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Engagement is the term used for likes, shares, comments, and other interactions with a business’ social media presence. It’s one metric companies use to measure and evaluate their social media performance. Liking posts on Facebook, tweeting on Twitter, and viewing pins on Pinterest are all examples of social media engagement."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,11 @@ de: "Semiotik"
 categories: [com, graph]
 voir-aussi: [marque, color-theory]
 ne-pas-confondre: []
+sources:
+  - source: fondamentaux-design-interactif
+    citation-fr: "Etude de la signification associée aux signes et symboles."
+  - source: fundamentals-interactive-design
+    citation-en: "The study of the meaning associated with signs and symbols."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

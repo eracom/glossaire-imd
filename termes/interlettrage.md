@@ -6,6 +6,9 @@ de: "Laufweite"
 categories: [graph, web]
 voir-aussi: [gris-typographique]
 ne-pas-confondre: [kerning, interlignage]
+sources:
+  - source: aiga-curriculum
+    citation-en: "the uniform increase or decrease in the spacing between a range of characters."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,8 @@ de: "Modales Fenster"
 categories: [uiux, web]
 voir-aussi: [ui-component]
 ne-pas-confondre: [lightbox]
+sources:
+  - source: qualite-web
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

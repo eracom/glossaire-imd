@@ -1,0 +1,92 @@
+# Sources des définitions : clé (utilisée dans le champ `sources` des fiches) → référence.
+# Champs : sigle (initiales utilisées dans les tableurs d'origine), auteurs, titre, editeur, annee, url (tous facultatifs sauf sigle).
+# Une source sans titre est affichée « à identifier ».
+
+# Communication, marketing, graphisme, typographie
+baudin-lexique-marketing:
+  sigle: BF
+  auteurs: Baudin, F.
+  titre: Lexique Marketing
+  editeur: Eracom
+portfolio-munn:
+  sigle: MJ
+  auteurs: Munn, J.
+  titre: Réussir son portfolio et son site web
+  editeur: Pyramyd
+  annee: 2020
+aiga-curriculum:
+  sigle: AI
+  auteurs: AIGA
+  titre: Graphic Design Curriculum
+  url: https://www.aiga.org/resources/academic-design-education/graphic-design-curriculum
+
+# UI, UX, web, code
+fondamentaux-design-interactif:
+  sigle: AS
+  auteurs: Ambrose, G. & Salmond, M.
+  titre: Les fondamentaux du design interactif
+  editeur: Pyramyd
+  annee: 2013
+fundamentals-interactive-design:
+  sigle: AS
+  auteurs: Ambrose, G. & Salmond, M.
+  titre: The Fundamentals of Interactive Design
+  editeur: AVA Publishing, Londres
+  annee: 2013
+back-office-glossaire:
+  sigle: BO
+  auteurs: Back Office
+  titre: Glossaire
+  url: http://www.revue-backoffice.com/glossaire
+drouillat-design-interactif:
+  sigle: DB
+  auteurs: Drouillat, B.
+  titre: Le design interactif. Du web design aux objets connectés
+  editeur: Dunod
+  annee: 2016
+qualite-web:
+  sigle: SD
+  auteurs: Sloïm, E. & Denis, L.
+  titre: "Qualité Web : la référence des professionnels du web"
+  editeur: Eyrolles
+  annee: 2016
+skillcrush-99-terms:
+  sigle: SK
+  auteurs: Smith, K.
+  titre: 99 Terms You Need To Know When You’re New To Tech
+  editeur: Skillcrush
+  annee: 2015
+  url: https://skillcrush.com/blog/99-tech-terms/
+
+# Photo, vidéo, audio
+buhler-photographie:
+  sigle: BS
+  auteurs: Bühler, S.
+  titre: Photographie
+  editeur: Eracom
+  annee: 2020
+dixon-video-terminology:
+  sigle: DD
+  auteurs: Dixon, D.
+  titre: Digital Video Terminology
+  editeur: Manifest Technology
+  annee: 2018
+  url: https://www.manifest-tech.com/links/video_terms.htm
+langford-advanced-photography:
+  sigle: LM
+  auteurs: Langford, M.
+  titre: Langford’s Advanced Photography
+  editeur: Routledge
+  annee: 2017
+vallet-grammaire-cinema:
+  sigle: VY
+  auteurs: Vallet, Y.
+  titre: La Grammaire du cinéma (2e édition)
+  editeur: Armand Colin
+  annee: 2019
+taylor-photo:
+  sigle: TD
+  auteurs: Taylor, D.
+  titre: La Photo, comment ça marche
+  editeur: Eyrolles
+  annee: 2017

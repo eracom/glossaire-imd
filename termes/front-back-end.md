@@ -6,6 +6,8 @@ de: "Frontend / Backend"
 categories: [web]
 voir-aussi: [html, css, api, cms]
 ne-pas-confondre: []
+sources:
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

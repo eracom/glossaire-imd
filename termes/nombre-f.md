@@ -6,6 +6,11 @@ de: "Blendenzahl"
 categories: [av]
 voir-aussi: [diaphragme, profondeur-de-champ, iso]
 ne-pas-confondre: []
+sources:
+  - source: langford-advanced-photography
+    citation-en: "f-numbers: International sequence of numbers, expressing relative aperture, i.e. lens focal length divided by effective aperture diameter. Each change of f-setting halves or doubles image brightness."
+  - source: taylor-photo
+    citation-fr: "Nombre d'ouverture de l'objectif, exprimé sous la forme d'une fraction. Les grandes ouvertures vont de f/1,0 à f/5,6. Les petites commencent à f/16."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

@@ -6,6 +6,11 @@ de: "Persona"
 categories: [com, uiux]
 voir-aussi: [public-cible, user-research, user-journey]
 ne-pas-confondre: []
+sources:
+  - source: fondamentaux-design-interactif
+    citation-fr: "Profil fictif créé par une équipe (parfois marketing), qui incarne l'utilisateur potentiel du produit."
+  - source: fundamentals-interactive-design
+    citation-en: "Fictional profile created by a team (sometimes marketing) that details a potential user of the product."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

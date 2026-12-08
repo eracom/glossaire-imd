@@ -6,6 +6,9 @@ de: "Corporate-Design-Manual"
 categories: [graph, com]
 voir-aussi: [valeurs]
 ne-pas-confondre: [styleguide, marque]
+sources:
+  - source: qualite-web
+    citation-fr: "Document présentant l'ensemble des règles fondamentales d'utilisation des signes graphiques qui constituent l'identité visuelle d'une organisation (logo, polices typographiques, palettes de couleurs, etc.), afin de conserver une cohérence graphique en particulier dans ses différents sites web."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

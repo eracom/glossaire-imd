@@ -6,6 +6,13 @@ de: "Briefing"
 categories: [com]
 voir-aussi: [mood-board, pitch, note-intention]
 ne-pas-confondre: []
+sources:
+  - source: fondamentaux-design-interactif
+    citation-fr: "Document décrivant dans les grandes lignes un projet de conception, généralement donné par le client. L'accent est mis sur les résultats, et non l'esthétique ou la technologie requise dans la création du projet."
+  - source: fundamentals-interactive-design
+    citation-en: "A document that outlines a design project, usually assigned by the client. It focuses on outcomes, not the aesthetic or technology involved in creating the project."
+  - source: portfolio-munn
+    citation-fr: "Liste ou explication, fournie en amont, des contraintes et objectifs pour un projet donné."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

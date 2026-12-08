@@ -6,6 +6,11 @@ de: "Web-App"
 categories: [web, uiux]
 voir-aussi: [mobile-app, api]
 ne-pas-confondre: [native-app]
+sources:
+  - source: back-office-glossaire
+    citation-fr: "Une webapp (application Web) est un logiciel fonctionnant directement dans un navigateur Web dont l’interface client entièrement réalisée avec les langages de programmation propres au Web (HTML, CSS, PHP, JavaScript, etc.). À la différence des applications «natives» des App Stores (Apple App Store, Google Play, etc.), les webapps possèdent un caractère universel de par leur compatibilité avec n’importe quel navigateur Web récent."
+  - source: qualite-web
+    citation-fr: "Logiciel en ligne utilisable dans un navigateur web. Les applications web couvrent un large champ d'activités, comportant notamment la bureautique (traitement de texte, tableur), la gestion de contenus, les applications de cartographie, les outils de partage et de réseau social, les webmails, les agendas, les outils de gestion et de retouche d'images, etc."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

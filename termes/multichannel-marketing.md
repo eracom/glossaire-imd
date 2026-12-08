@@ -6,6 +6,9 @@ de: "Multichannel-Marketing"
 categories: [com]
 voir-aussi: [chaine-media, marketing-direct]
 ne-pas-confondre: []
+sources:
+  - source: skillcrush-99-terms
+    citation-en: "Multichannel marketing uses a variety of communication platforms (website banner ads, Facebook ads, marketing emails, a blog) to interact with potential customers. This approach allows users to choose which channel they want to use to interact with your product and increases options for converting impressions into customers."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

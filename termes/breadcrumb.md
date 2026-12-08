@@ -6,6 +6,10 @@ de: "Brotkrümelnavigation"
 categories: [uiux, web]
 voir-aussi: [navigation, sitemap]
 ne-pas-confondre: []
+sources:
+  - source: portfolio-munn
+    citation-fr: "Sur un site web, système d'aide à la navigation qui indique les différents niveaux hiérarchiques ou catégories dont dépend une page. Parfois utilisé pour indiquer l'historique de navigation du visiteur."
+  - source: qualite-web
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

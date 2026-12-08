@@ -6,6 +6,9 @@ de: "HDR"
 categories: [av]
 voir-aussi: [blanc-crame-noir-bouche, raw]
 ne-pas-confondre: []
+sources:
+  - source: taylor-photo
+    citation-fr: "Effet qui augmente la plage tonale d'une image. Généralement obtenu en prenant une série de photos avec des réglages différents, puis en les fusionnant."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

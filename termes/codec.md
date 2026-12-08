@@ -6,6 +6,10 @@ de: "Codec"
 categories: [av, web]
 voir-aussi: [lossy-lossless, rush]
 ne-pas-confondre: []
+sources:
+  - source: dixon-video-terminology
+    citation-en: "A video or audio compression component that can both compress and decompress (encode and decode) files."
+  - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
