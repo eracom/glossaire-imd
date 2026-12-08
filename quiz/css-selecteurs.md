@@ -1,0 +1,107 @@
+---
+id: css-selecteurs
+titre: Sélecteurs CSS et spécificité
+matiere: web
+termes: [css]
+niveau: 1
+source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
+# Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
+# Q3 (cocher − et +) est coupée en deux QCM (Q3 et Q4) ; Q5 (a, b, c à écrire) devient un QCM ;
+# l'exercice « relier sélecteur et spécificité » devient Q6 et Q7 (deux des quatre paires).
+---
+
+**1. Quelles affirmations sont vraies concernant le sélecteur de classe ?**
+
+- [x] On le déclare avec un point dans le CSS : `.class {}`
+- [ ] Il ne peut être déclaré que sur des `div`.
+- [x] Plusieurs balises HTML peuvent porter la même classe.
+- [x] On peut déclarer plusieurs classes sur une même balise HTML.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Une classe se met sur n'importe quel élément, peut être réutilisée autant qu'on veut, et un élément peut en avoir plusieurs, séparées par une espace : <code>class="carte active"</code>.</p>
+</details>
+
+---
+
+**2. Quelles affirmations sont vraies concernant le sélecteur `*` (par exemple `* { margin: 0 }`) ?**
+
+- [ ] Sa spécificité est très forte.
+- [x] On le nomme sélecteur universel, car il affecte tous les éléments d'une page.
+- [ ] On ne doit utiliser ce sélecteur qu'une seule fois dans une feuille de style.
+- [ ] Il ne fonctionne que dans les navigateurs récents.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Le sélecteur universel vise tous les éléments, mais sa spécificité est nulle (0, 0, 0) : n'importe quelle autre règle l'emporte. Il fonctionne partout depuis les débuts du CSS et peut servir plusieurs fois.</p>
+</details>
+
+---
+
+**3. Lequel de ces sélecteurs est le moins spécifique ?**
+
+- [ ] `.class`
+- [x] `a`
+- [ ] `#menu`
+- [ ] `a:hover`
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>a</code> ne compte qu'un élément : (0, 0, 1). <code>a:hover</code> ajoute une pseudo-classe (0, 1, 1), <code>.class</code> vaut (0, 1, 0) et <code>#menu</code> (1, 0, 0).</p>
+</details>
+
+---
+
+**4. Lequel de ces sélecteurs est le plus spécifique ?**
+
+- [ ] `.class`
+- [ ] `a`
+- [x] `#menu`
+- [ ] `a:hover`
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Un id l'emporte sur n'importe quel nombre de classes et d'éléments : <code>#menu</code> vaut (1, 0, 0).</p>
+</details>
+
+---
+
+**5. La spécificité s'écrit avec trois valeurs (a, b, c) : ids, classes et pseudo-classes, éléments. Quelle est celle de `#NewsBox a:hover` ?**
+
+- [x] 1, 1, 1
+- [ ] 1, 0, 2
+- [ ] 0, 1, 1
+- [ ] 1, 1, 0
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Un id (<code>#NewsBox</code>), une pseudo-classe (<code>:hover</code>) et un élément (<code>a</code>) : 1, 1, 1.</p>
+</details>
+
+---
+
+**6. Quelle est la spécificité de `.intro h1` ?**
+
+- [ ] 1, 1, 1
+- [ ] 2, 1, 0
+- [x] 0, 1, 1
+- [ ] 0, 0, 2
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Une classe (<code>.intro</code>) et un élément (<code>h1</code>) : 0, 1, 1. Par comparaison, <code>header nav</code> vaut 0, 0, 2 (deux éléments).</p>
+</details>
+
+---
+
+**7. Quelle est la spécificité de `#nav.active #mobile` ?**
+
+- [ ] 1, 1, 1
+- [x] 2, 1, 0
+- [ ] 0, 1, 1
+- [ ] 0, 0, 2
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Deux ids (<code>#nav</code>, <code>#mobile</code>) et une classe (<code>.active</code>) : 2, 1, 0. Par comparaison, <code>#carousel a:hover</code> vaut 1, 1, 1.</p>
+</details>
