@@ -9,7 +9,6 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
-note: "Le Padlet indique « Fittsizing » : interprété ici comme la loi de Fitts."
 ---
 Principe selon lequel le temps pour atteindre une cible dépend de sa distance et de sa taille : plus une cible est grande et proche, plus elle est rapide à atteindre. On en tire des règles pratiques : boutons importants assez grands, zones tactiles d'au moins 44 px environ, actions liées placées près les unes des autres.
 
