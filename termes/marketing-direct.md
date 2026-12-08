@@ -9,6 +9,9 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing
+    citation-fr: "Le marketing direct regroupe l’ensemble des actions de communication personnalisées ou individualisées ayant pour vocation de susciter une réponse plus ou moins immédiate de la part du destinataire (commande, demande de devis, appel sur n° vert, prise de RV, etc.)."
 ---
 Communication adressée directement et individuellement à une personne (e-mail, courrier, SMS, notification), avec l'objectif de provoquer une réponse mesurable : un achat, une inscription, une visite. Il s'appuie sur une base de contacts et se mesure précisément.
 

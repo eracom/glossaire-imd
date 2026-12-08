@@ -9,6 +9,10 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing   # à vérifier : l’entrée du lexique est « Segment », pas « Segmentation »
+    entree: "Segment"
+    citation-fr: "Un segment est un sous ensemble homogène d’une population (clients ou prospects) sur lequel il est possible de pratiquer des actions de marketing différenciées. La segmentation peut être utilisée pour l’adaptation des produits ou pour le ciblage et la personnalisation de la communication."
 ---
 Découpage d'un marché en groupes homogènes de personnes partageant des caractéristiques (âge, lieu, revenus, centres d'intérêt, comportements). Chaque segment peut ensuite être ciblé avec un message, une offre ou un canal adapté.
 

@@ -4,8 +4,8 @@ fr: "Marque"
 en: "Brand"
 de: "Marke"
 categories: [com]
-voir-aussi: [valeurs, positionnement]
-ne-pas-confondre: [charte-graphique]
+voir-aussi: [valeurs, positionnement, branding, logo]
+ne-pas-confondre: [charte-graphique, identite-de-marque]
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

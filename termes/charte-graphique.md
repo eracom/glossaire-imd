@@ -4,11 +4,13 @@ fr: "Charte graphique"
 en: "Brand guidelines"
 de: "Corporate-Design-Manual"
 categories: [graph, com]
-voir-aussi: [valeurs]
+voir-aussi: [valeurs, logo, identite-de-marque]
 ne-pas-confondre: [styleguide, marque]
 sources:
   - source: qualite-web
     citation-fr: "Document présentant l'ensemble des règles fondamentales d'utilisation des signes graphiques qui constituent l'identité visuelle d'une organisation (logo, polices typographiques, palettes de couleurs, etc.), afin de conserver une cohérence graphique en particulier dans ses différents sites web."
+  - source: baudin-lexique-marketing
+    citation-fr: "La charte graphique est un guide comprenant les recommandations d’utilisation et les caractéristiques des différents éléments graphiques (logos, couleurs, polices, symboles, calques..) qui peuvent être utilisés sur les différents supports de communication de l’entreprise. La charte graphique permet de garantir l’homogénéité et la cohérence de la communication visuelle au sein de l’entreprise."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

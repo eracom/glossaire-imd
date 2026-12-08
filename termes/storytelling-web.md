@@ -9,6 +9,10 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing   # à vérifier : storytelling en général, pas spécifique au web
+    entree: "Storytelling"
+    citation-fr: "Le storytelling est littéralement le fait de raconter une histoire à des fins de communication. Dans un contexte marketing, le storytelling est le fait d’utiliser le récit dans la communication publicitaire."
 ---
 Art de raconter une histoire à travers un site : le contenu se dévoile progressivement au fil du défilement, en combinant textes, images, vidéos, animations et données. Utilisé pour les reportages, les présentations de produits ou de marques, il transforme la lecture en parcours.
 

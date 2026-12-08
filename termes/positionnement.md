@@ -9,6 +9,9 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing
+    citation-fr: "Dans son usage dominant, le positionnement correspond à la position qu’occupe un produit ou une marque dans l’esprit des consommateurs face à ses concurrents sur différents critères (prix, image, caractéristiques). Dans une logique volontariste, le positionnement peut désigner le positionnement recherché par l’entreprise et non celui perçu par les consommateurs."
 ---
 Place qu'une marque ou un produit veut occuper dans l'esprit de son public, par rapport à la concurrence. Il se résume souvent en une phrase : pour qui, quelle promesse, en quoi c'est différent. Toute l'identité visuelle et le ton doivent être cohérents avec ce positionnement.
 

@@ -9,6 +9,8 @@ ne-pas-confondre: []
 sources:
   - source: fundamentals-interactive-design
     citation-en: "A tool for opening up a free-association discussion for ideas."
+  - source: baudin-lexique-marketing
+    citation-fr: "Le brainstorming où remue méninges est une technique d’étude et de créativité utilisée pour générer des concepts, des idées ou des marques."
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

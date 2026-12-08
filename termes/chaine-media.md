@@ -10,6 +10,10 @@ statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
 note: "Le sens exact visé dans le Padlet est incertain (média mix ? chaîne de production média ?) : à préciser."
+sources:
+  - source: baudin-lexique-marketing   # à vérifier : cross media ≈ chaîne média
+    entree: "Cross media"
+    citation-fr: "Le cross media est une pratique publicitaire et marketing qui consiste à utiliser plusieurs médias pour une campagne. L’objectif d’une campagne cross média est de jouer sur la complémentarité entre les différents médias utilisés."
 ---
 Combinaison et enchaînement des médias utilisés dans une campagne (affichage, réseaux sociaux, presse, site, e-mail…), chacun jouant un rôle dans le parcours du public : faire connaître, susciter l'intérêt, faire agir.
 

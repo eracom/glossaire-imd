@@ -9,6 +9,10 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing   # à vérifier : correspondance approximative (bénéfice produit ≈ différenciation)
+    entree: "Bénéfice produit"
+    citation-fr: "Le bénéfice produit est l’avantage spécifique dont dispose un produit ou service sur ses concurrents."
 ---
 Ce qui distingue clairement une offre de celles des concurrents aux yeux du public : un service, un prix, un style, des valeurs, une expérience. Une identité visuelle réussie rend cette différence perceptible au premier coup d'œil.
 

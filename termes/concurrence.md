@@ -9,6 +9,10 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing   # à vérifier : correspondance approximative (benchmark ≈ analyse de la concurrence)
+    entree: "Benchmark"
+    citation-fr: "Le benchmark est, dans un contexte marketing, une démarche d’observation et d’analyse des performances atteintes et des pratiques utilisées par la concurrence ou par des secteurs d’activité pouvant avoir des modes de fonctionnement réutilisables par l’entreprise commanditaire du benchmark."
 ---
 Étude des acteurs qui s'adressent au même public ou répondent au même besoin : leur offre, leur communication, leur identité visuelle, leurs sites. En design, elle sert à repérer les codes du secteur pour décider lesquels respecter et desquels se démarquer.
 

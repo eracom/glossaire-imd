@@ -9,6 +9,9 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing
+    citation-fr: "Les relations publiques regroupent l’ensemble des techniques et actions permettant de gérer la réputation et l’image d’une entreprise ou d’une marque auprès de ses différents publics. Leur vocation affichée est de bâtir la confiance (relations presse, événements, sponsoring …)"
 ---
 Ensemble des actions qui construisent l'image et la réputation d'une organisation auprès des médias, des partenaires et du public : communiqués et dossiers de presse, événements, prises de parole. Contrairement à la publicité, l'espace n'est pas acheté : on cherche à susciter l'intérêt.
 

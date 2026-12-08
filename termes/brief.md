@@ -13,6 +13,8 @@ sources:
     citation-en: "A document that outlines a design project, usually assigned by the client. It focuses on outcomes, not the aesthetic or technology involved in creating the project."
   - source: portfolio-munn
     citation-fr: "Liste ou explication, fournie en amont, des contraintes et objectifs pour un projet donné."
+  - source: baudin-lexique-marketing
+    citation-fr: "Le brief est un document plus ou moins long ou une réunion dont l’objectif est de présenter les faits nécessaires à une agence chargée de formuler une proposition pour une action ou une création marketing"
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
