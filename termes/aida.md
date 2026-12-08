@@ -9,6 +9,9 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: baudin-lexique-marketing
+    citation-fr: "AIDA est l’acronyme d’un modèle publicitaire reprenant les différentes phases que doit normalement respecter un message publicitaire."
 ---
 Modèle classique qui décrit les étapes d'un message persuasif : Attention (capter le regard), Intérêt (donner envie d'en savoir plus), Désir (faire vouloir), Action (inciter à agir). Il sert encore à structurer une affiche, une landing page ou une publicité.
 
