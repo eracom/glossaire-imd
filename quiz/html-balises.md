@@ -7,6 +7,7 @@ niveau: 1
 source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q10 (format SVG) ajoutée par Manuel le 2026-12-08, bonne réponse donnée par lui.
+# Q11 (W3C) : test formatif « Développement d'interfaces 2 » du 31 mars 2026.
 # Q2 à Q6 étaient des questions à compléter ; elles sont transformées en QCM (leurres ajoutés).
 # À vérifier : Q2, <title> compté comme indispensable (obligatoire selon la norme HTML, mais une page s'affiche sans).
 ---
@@ -149,4 +150,18 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p>Le SVG est le format vectoriel du web : les navigateurs l'affichent directement, et il reste net à toutes les tailles. Les fichiers .ai (Illustrator) et .eps sont des formats de travail ou d'impression que les navigateurs n'affichent pas, et le GIF est une image matricielle (bitmap).</p>
+</details>
+
+---
+
+**11. Quel organisme définit les standards HTML et CSS ?**
+
+- [ ] GAFAM (Google, Apple, Facebook, Amazon, Microsoft)
+- [ ] W3Schools
+- [x] W3C
+- [ ] ISO
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Le W3C (World Wide Web Consortium) publie les standards CSS ; le HTML est aujourd'hui maintenu par le WHATWG, en accord avec le W3C. W3Schools est un site de tutoriels sans lien officiel avec le W3C.</p>
 </details>

@@ -2,13 +2,14 @@
 id: css-unites
 titre: Unités CSS — bases
 matiere: web
-termes: [css, viewport, responsive, pixel]
+termes: [css, viewport, responsive, pixel, css-grid]
 niveau: 1
 source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q4 (réponse à écrire) est transformée en QCM, leurres ajoutés.
 # À vérifier : Q2, height: 100% compté faux (il ne remplit la fenêtre que si tous les parents font 100%).
 # Q5 (em) ajoutée par Manuel le 2026-12-08, bonne réponse donnée par lui.
+# Q6 à Q8 : test formatif « Développement d'interfaces 2 » du 31 mars 2026, sans corrigé (réponses déduites). Q6-Q7 viennent d'une question à compléter (« citez une unité… »).
 ---
 
 **1. Quelles unités sont relatives ?**
@@ -26,6 +27,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 ---
 
 **2. On veut qu'un élément remplisse exactement la hauteur de la fenêtre. Quelle(s) valeur(s) peut-on utiliser ?**
+<!-- plusieurs réponses -->
 
 - [ ] `height: vmax`
 - [x] `height: 100vh`
@@ -77,4 +79,46 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p><code>em</code> est relatif à la taille de texte du parent : la typographie suit les réglages du navigateur et les changements de taille définis ailleurs. <code>px</code>, <code>pt</code> et <code>mm</code> sont des unités fixes.</p>
+</details>
+
+---
+
+**6. Quelle unité est relative à la taille de la fenêtre ?**
+
+- [ ] `rem`
+- [x] `vw`
+- [ ] `pt`
+- [ ] `fr`
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>vw</code> (viewport width) vaut 1 % de la largeur de la fenêtre ; <code>vh</code> fait de même avec la hauteur. <code>rem</code> dépend de la taille de fonte, <code>fr</code> de l'espace disponible dans une grille, et <code>pt</code> est une unité fixe.</p>
+</details>
+
+---
+
+**7. Quelle unité est relative à l'espace disponible dans une grille CSS ?**
+
+- [ ] `em`
+- [ ] `vh`
+- [ ] `px`
+- [x] `fr`
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>fr</code> (fraction) partage l'espace restant entre les colonnes ou les rangées d'une grille. Le pourcentage <code>%</code> est aussi relatif à l'espace du parent.</p>
+</details>
+
+---
+
+**8. Une règle définit `font-size: clamp(12px, 3vw, 30px);`. Quelles affirmations sont justes ?**
+
+- [x] Sur un écran de 360px de large, la fonte mesure 12px.
+- [x] Sur un écran de 800px de large, la fonte mesure 24px.
+- [ ] Sur un écran de 1600px de large, la fonte mesure 48px.
+- [x] Sur un écran de 1600px de large, la fonte mesure 30px.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>clamp(min, idéal, max)</code> utilise la valeur idéale (ici 3 % de la largeur) sans descendre sous le minimum ni dépasser le maximum. À 360px, 3vw = 10,8px, ramené au minimum de 12px ; à 800px, 3vw = 24px ; à 1600px, 3vw = 48px, plafonné à 30px.</p>
 </details>

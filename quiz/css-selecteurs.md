@@ -8,6 +8,8 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q3 (cocher − et +) est coupée en deux QCM (Q3 et Q4) ; Q5 (a, b, c à écrire) devient un QCM ;
 # l'exercice « relier sélecteur et spécificité » devient Q6 et Q7 (deux des quatre paires).
+# Q8 et Q9 : test formatif « Développement d'interfaces 2 » du 31 mars 2026, sans corrigé (réponses déduites).
+# À vérifier : Q9, « !important augmente la spécificité » comptée fausse (il passe par-dessus la spécificité sans la modifier).
 ---
 
 **1. Quelles affirmations sont vraies concernant le sélecteur de classe ?**
@@ -25,6 +27,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 ---
 
 **2. Quelles affirmations sont vraies concernant le sélecteur `*` (par exemple `* { margin: 0 }`) ?**
+<!-- plusieurs réponses -->
 
 - [ ] Sa spécificité est très forte.
 - [x] On le nomme sélecteur universel, car il affecte tous les éléments d'une page.
@@ -104,4 +107,32 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p>Deux ids (<code>#nav</code>, <code>#mobile</code>) et une classe (<code>.active</code>) : 2, 1, 0. Par comparaison, <code>#carousel a:hover</code> vaut 1, 1, 1.</p>
+</details>
+
+---
+
+**8. Quelles affirmations sont vraies concernant le sélecteur `.row > *` ?**
+
+- [ ] Il s'applique uniquement si `*` est plus petit que l'élément ayant la classe `.row`.
+- [ ] Il cible tous les éléments à l'intérieur du conteneur `.row`, à toutes les profondeurs.
+- [x] Il cible tous les éléments qui sont des enfants directs du conteneur `.row`.
+- [x] Il est utile pour gérer les éléments enfants d'un conteneur Flexbox.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p><code>&gt;</code> est le combinateur d'enfant direct : il ne descend que d'un niveau, contrairement à l'espace (<code>.row *</code>) qui vise tous les descendants. Ce sont justement les enfants directs qui deviennent des éléments flex ou grid.</p>
+</details>
+
+---
+
+**9. Quelles affirmations concernant la spécificité sont vraies ?**
+
+- [ ] Le mot-clé `!important` augmente la spécificité d'une règle CSS.
+- [ ] La spécificité n'a plus d'importance dans les navigateurs modernes.
+- [x] En cas de conflit entre deux styles, la spécificité détermine quel style est appliqué.
+- [x] Le sélecteur d'id a une spécificité élevée.
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Quand deux règles visent le même élément, la plus spécifique l'emporte, et un id pèse plus que n'importe quel nombre de classes. <code>!important</code> ne change pas la spécificité : il fait passer la déclaration avant les autres, ce qui rend le CSS difficile à maintenir.</p>
 </details>
