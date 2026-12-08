@@ -8,11 +8,8 @@ voir-aussi: [codec, raw]
 ne-pas-confondre: []
 sources:
   - source: dixon-video-terminology
-    entree: "Lossless"
-    citation-en: "Any compression scheme, especially for audio and video data, that uses a nondestructive method that retains all the original information, and therefore does not degrade sound or video quality."
-  - source: dixon-video-terminology
-    entree: "Lossy"
-    citation-en: "Any compression scheme, especially for audio and video data, that removes some of the original information in order to significantly reduce the size of the compressed data. Lossy image and audio compression schemes such as JPEG and MP3 try to eliminate information in subtle ways so that the change is barely perceptible, and sound or video quality is not seriously degraded."
+    entree: "Lossy / Lossless"
+    citation-en: "Any compression scheme, especially for audio and video data, that removes some of the original information in order to significantly reduce the size of the compressed data. Lossy image and audio compression schemes such as JPEG and MP3 try to eliminate information in subtle ways so that the change is barely perceptible, and sound or video quality is not seriously degraded. / Any compression scheme, especially for audio and video data, that uses a nondestructive method that retains all the original information, and therefore does not degrade sound or video quality."
   - source: fundamentals-interactive-design
 statut: brouillon
 statut-en: brouillon

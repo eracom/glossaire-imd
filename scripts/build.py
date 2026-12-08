@@ -59,6 +59,8 @@ def term_sources(fm, fname, srcs):
             errors.append(f'{fname} : sources n° {i} sans champ « source »'); continue
         for k in set(r) - SOURCE_KEYS: errors.append(f'{fname} : sources n° {i}, champ « {k} » inconnu (attendu : {", ".join(sorted(SOURCE_KEYS))})')
         if r['source'] not in srcs: errors.append(f'{fname} : source « {r["source"]} » absente de sources.yml'); continue
+        if any(o['source'] == r['source'] for o in out):
+            warnings.append(f'{fname} : source « {r["source"]} » citée plusieurs fois (regrouper en une seule entrée)')
         cit = {l: str(r[f'citation-{l}']).strip() for l in LANGS if r.get(f'citation-{l}')}
         out.append(dict(source=r['source'], entree=r.get('entree'), citations=cit))
     return out
