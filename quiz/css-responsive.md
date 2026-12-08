@@ -6,10 +6,9 @@ termes: [responsive, breakpoint, mobile-first, viewport, flexbox, css]
 niveau: 1
 source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
-# Q4 reposait sur un schéma (blocs image + texte alternés) : décrit en mots.
 # À vérifier : Q2, « si l'écran est plus étroit que 50rem, les marges seront de zéro » comptée vraie
 # (margin: auto vaut zéro quand il ne reste pas d'espace libre).
-# Q5 : évaluation « Développement d'interfaces 2 » du 28 avril 2026, sans corrigé (réponses déduites).
+# Q4 : évaluation « Développement d'interfaces 2 » du 28 avril 2026, sans corrigé (réponses déduites).
 ---
 
 **1. Quelles affirmations sur les media queries sont correctes ?**
@@ -53,23 +52,10 @@ source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
   <p><code>max-width: 768px</code> veut dire « jusqu'à 768px compris ». L'orientation se teste à part, avec <code>(orientation: portrait)</code> : un téléphone en mode portrait n'est concerné que parce que sa largeur est inférieure à 768px.</p>
 </details>
 
----
-
-**4. Une page empile des blocs « image + texte », et l'image passe alternativement à gauche puis à droite. Quelles propriétés CSS peuvent servir à reproduire cette mise en page ?**
-
-- [x] `flex-direction: row-reverse;`
-- [x] `:nth-of-type(even)` pour l'alternance
-- [ ] `display: none;`
-- [ ] `position: fixed;`
-
-<details>
-  <summary>Voir la réponse</summary>
-  <p>Chaque bloc est une Flexbox en ligne ; <code>:nth-of-type(even)</code> cible un bloc sur deux, auquel on applique <code>flex-direction: row-reverse</code> pour inverser l'ordre de l'image et du texte, sans toucher au HTML.</p>
-</details>
 
 ---
 
-**5. Que peuvent détecter les media queries ?**
+**4. Que peuvent détecter les media queries ?**
 
 - [x] La largeur de la fenêtre.
 - [x] L'orientation verticale ou horizontale de l'écran.

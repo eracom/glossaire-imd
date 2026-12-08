@@ -9,7 +9,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Q3 (cocher − et +) est coupée en deux QCM (Q3 et Q4) ; Q5 (a, b, c à écrire) devient un QCM ;
 # l'exercice « relier sélecteur et spécificité » devient Q6 et Q7 (deux des quatre paires).
 # Q8 et Q9 : test formatif « Développement d'interfaces 2 » du 31 mars 2026, sans corrigé (réponses déduites).
-# À vérifier : Q9, « !important augmente la spécificité » comptée fausse (il passe par-dessus la spécificité sans la modifier).
+# Q9 : l'affirmation du test sur !important (« augmente la spécificité », ambiguë) est reformulée à la demande de Manuel : « donne la priorité quelle que soit la spécificité », comptée vraie.
 ---
 
 **1. Quelles affirmations sont vraies concernant le sélecteur de classe ?**
@@ -127,12 +127,12 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 
 **9. Quelles affirmations concernant la spécificité sont vraies ?**
 
-- [ ] Le mot-clé `!important` augmente la spécificité d'une règle CSS.
+- [x] Le mot-clé `!important` donne la priorité à une déclaration, quelle que soit la spécificité des autres règles.
 - [ ] La spécificité n'a plus d'importance dans les navigateurs modernes.
 - [x] En cas de conflit entre deux styles, la spécificité détermine quel style est appliqué.
 - [x] Le sélecteur d'id a une spécificité élevée.
 
 <details>
   <summary>Voir la réponse</summary>
-  <p>Quand deux règles visent le même élément, la plus spécifique l'emporte, et un id pèse plus que n'importe quel nombre de classes. <code>!important</code> ne change pas la spécificité : il fait passer la déclaration avant les autres, ce qui rend le CSS difficile à maintenir.</p>
+  <p>Quand deux règles visent le même élément, la plus spécifique l'emporte, et un id pèse plus que n'importe quel nombre de classes. <code>!important</code> passe par-dessus : la déclaration l'emporte sur toutes celles qui n'ont pas <code>!important</code>, même plus spécifiques. Entre deux déclarations <code>!important</code>, c'est de nouveau la spécificité qui décide. À utiliser avec modération, car cela rend le CSS difficile à maintenir.</p>
 </details>

@@ -7,8 +7,7 @@ niveau: 1
 source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q3 (réponse à écrire) est transformée en QCM.
-# Q5 reposait sur un schéma (éléments de hauteurs différentes alignés en haut) : décrit en mots, à vérifier.
-# À vérifier : Q7, « display:flex obligatoire sur le conteneur » comptée vraie.
+# À vérifier : Q6, « display:flex obligatoire sur le conteneur » comptée vraie.
 ---
 
 **1. Comment initialiser Flexbox ?**
@@ -67,21 +66,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 
 ---
 
-**5. Dans une Flexbox en ligne, des éléments de hauteurs différentes sont tous collés au bord supérieur du conteneur. Quelle valeur a `align-items` ?**
-
-- [x] `flex-start`
-- [ ] `flex-end`
-- [ ] `stretch`
-- [ ] `center`
-
-<details>
-  <summary>Voir la réponse</summary>
-  <p><code>flex-start</code> aligne les éléments au début de l'axe secondaire, en haut. Avec <code>stretch</code> ils auraient tous la hauteur du conteneur, avec <code>center</code> ils seraient centrés verticalement.</p>
-</details>
-
----
-
-**6. Que se passe-t-il si on applique `flex: 1` sur les éléments enfants d'une Flexbox ?**
+**5. Que se passe-t-il si on applique `flex: 1` sur les éléments enfants d'une Flexbox ?**
 
 - [x] Ils sont de largeur égale.
 - [ ] Leur taille devient minuscule.
@@ -95,7 +80,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 
 ---
 
-**7. Quelles affirmations concernant Flexbox sont vraies ?**
+**6. Quelles affirmations concernant Flexbox sont vraies ?**
 
 - [x] La mise en page Flexbox s'applique sur les éléments enfants du conteneur.
 - [ ] Il est déconseillé d'utiliser Flexbox plusieurs fois sur une même page web.

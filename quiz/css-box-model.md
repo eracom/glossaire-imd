@@ -122,6 +122,7 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 ---
 
 **9. Quelles affirmations sur la question précédente (h1 à 30px, p à 20px) sont vraies ?**
+<!-- plusieurs réponses -->
 
 - [x] C'est un cas de figure où se produit la fusion des marges.
 - [ ] Ce principe s'applique sur l'axe horizontal et vertical.

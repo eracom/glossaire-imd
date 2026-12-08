@@ -5,10 +5,7 @@ matiere: web
 termes: [css-grid, flexbox, css]
 niveau: 1
 source: https://cours-web.ch/css-grid/quiz.html
-# Q8 à Q10 : test écrit « Développement d'interfaces 2 » du 7 juin 2024, sans corrigé (réponses déduites, à relire).
-# Q8 reposait sur un schéma, Q9 et Q10 sur une grille à hachurer : transformées en QCM.
-# Q10 : le test écrivait « grid-row-: 1 / 3 », corrigé en grid-row.
-# Q11 : test formatif « Développement d'interfaces 2 » du 31 mars 2026 (grille à hachurer transformée en QCM, réponse déduite).
+# Q8 : test écrit « Développement d'interfaces 2 » du 7 juin 2024, sans corrigé (réponse déduite ; schéma décrit en mots).
 ---
 
 **1. Quelle propriété permet de déclarer des colonnes avec CSS Grid ?**
@@ -112,6 +109,3 @@ source: https://cours-web.ch/css-grid/quiz.html
   <summary>Voir la réponse</summary>
   <p><code>grid-column-start: 3</code> fait commencer l'élément à la 3e ligne de grille verticale, donc dans la 3e colonne. <code>grid-column-end: 3</code> le ferait finir avant la 3e colonne, et les propriétés <code>grid-row</code> agissent sur les rangées.</p>
 </details>
-
----
-
