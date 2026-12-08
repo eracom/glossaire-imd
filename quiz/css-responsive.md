@@ -25,19 +25,6 @@ source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 
 ---
 
-**2. Un conteneur a `max-width: 50rem; margin-left: auto; margin-right: auto;`. Quelles affirmations sont correctes ?**
-
-- [x] La largeur du conteneur est limitée à 50rem.
-- [x] Si l'écran est plus étroit que 50rem, les marges seront de zéro.
-- [x] Si l'écran est plus large que 50rem, le conteneur sera centré.
-- [ ] Les marges seront de zéro, car `auto` n'est pas une unité.
-
-<details>
-  <summary>Voir la réponse</summary>
-  <p>C'est la façon classique de centrer une colonne de contenu : les marges <code>auto</code> se partagent l'espace qui reste à gauche et à droite. Quand l'écran est plus étroit que 50rem, il ne reste rien à partager et le conteneur prend toute la largeur.</p>
-</details>
-
----
 
 **3. Dans quels cas ce code est-il appliqué : `@media (max-width: 768px) { div { flex-direction: column; } }` ?**
 <!-- plusieurs réponses -->
