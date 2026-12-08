@@ -16,7 +16,7 @@ sources:
   - source: vallet-grammaire-cinema
     entree: "Hautes lumières, blanc cramé"
     citation-fr: "Zones de l'image très ou trop éclairées et dans lesquelles les détails ont disparu. On dit que l'image est «cramée». Analogue à la surexposition."
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---
