@@ -4,7 +4,7 @@ fr: "Contrôle de version"
 en: "Version control"
 de: "Versionskontrolle"
 categories: [web]
-voir-aussi: [refactoring, open-source, ftp]
+voir-aussi: [open-source, ftp]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

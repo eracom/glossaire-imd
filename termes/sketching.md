@@ -4,7 +4,7 @@ fr: "Croquis"
 en: "Sketching"
 de: "Skizzieren"
 categories: [graph, uiux]
-voir-aussi: [wireframe, prototype-basse-def, brainstorming]
+voir-aussi: [wireframe, prototype, brainstorming]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

@@ -4,7 +4,7 @@ fr: "Formulaire"
 en: "Form"
 de: "Formular"
 categories: [uiux, web]
-voir-aussi: [ui-component, accessibilite, efficience]
+voir-aussi: [ui-component, accessibilite]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

@@ -4,7 +4,7 @@ fr: "Application native"
 en: "Native app"
 de: "Native App"
 categories: [web, uiux]
-voir-aussi: [mobile-app]
+voir-aussi: []
 ne-pas-confondre: [web-app]
 statut: brouillon
 statut-en: brouillon

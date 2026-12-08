@@ -4,7 +4,7 @@ fr: "Loi de Fitts"
 en: "Fitts's law"
 de: "Fittssches Gesetz"
 categories: [uiux]
-voir-aussi: [efficience, call-to-action, mobile-first]
+voir-aussi: [call-to-action, mobile-first]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

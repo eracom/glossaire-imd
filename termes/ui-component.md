@@ -4,7 +4,7 @@ fr: "Composant d'interface"
 en: "UI component (widget)"
 de: "UI-Komponente"
 categories: [uiux, web]
-voir-aussi: [design-system, styleguide, modal, breadcrumb]
+voir-aussi: [design-system, modal, breadcrumb]
 ne-pas-confondre: []
 sources:
   - source: qualite-web

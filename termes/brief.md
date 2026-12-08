@@ -4,7 +4,7 @@ fr: "Brief"
 en: "Brief"
 de: "Briefing"
 categories: [com]
-voir-aussi: [mood-board, pitch, note-intention]
+voir-aussi: [mood-board, pitch]
 ne-pas-confondre: []
 sources:
   - source: fondamentaux-design-interactif

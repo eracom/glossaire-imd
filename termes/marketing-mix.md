@@ -4,7 +4,7 @@ fr: "Marketing mix (4P)"
 en: "Marketing mix (4Ps)"
 de: "Marketing-Mix (4P)"
 categories: [com]
-voir-aussi: [positionnement, swot, multichannel-marketing]
+voir-aussi: [positionnement, swot]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

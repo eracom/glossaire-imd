@@ -4,7 +4,7 @@ fr: "Wireframe (maquette fil de fer)"
 en: "Wireframe"
 de: "Wireframe"
 categories: [uiux]
-voir-aussi: [prototype-basse-def, sketching, sitemap]
+voir-aussi: [prototype, sketching, sitemap]
 ne-pas-confondre: []
 sources:
   - source: fundamentals-interactive-design

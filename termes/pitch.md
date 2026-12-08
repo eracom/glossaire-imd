@@ -4,7 +4,7 @@ fr: "Pitch"
 en: "Pitch"
 de: "Pitch"
 categories: [com]
-voir-aussi: [brief, storytelling-web]
+voir-aussi: [brief]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

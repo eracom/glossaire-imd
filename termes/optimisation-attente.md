@@ -4,7 +4,7 @@ fr: "Optimisation de l'attente"
 en: "Perceived performance"
 de: "Wartezeit-Optimierung"
 categories: [uiux, web]
-voir-aussi: [ui-component, ajax]
+voir-aussi: [ui-component, api]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

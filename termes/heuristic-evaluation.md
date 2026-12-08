@@ -4,7 +4,7 @@ fr: "Évaluation heuristique"
 en: "Heuristic evaluation"
 de: "Heuristische Evaluation"
 categories: [uiux]
-voir-aussi: [efficience]
+voir-aussi: [user-research]
 ne-pas-confondre: [user-testing]
 statut: brouillon
 statut-en: brouillon

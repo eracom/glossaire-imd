@@ -4,7 +4,7 @@ fr: "Synopsis"
 en: "Synopsis"
 de: "Synopsis"
 categories: [av]
-voir-aussi: [note-intention, storyboard, dossier-production]
+voir-aussi: [storyboard, dossier-production]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

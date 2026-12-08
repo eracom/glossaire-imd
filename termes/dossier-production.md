@@ -4,7 +4,7 @@ fr: "Dossier de production"
 en: "Production file"
 de: "Produktionsdossier"
 categories: [av]
-voir-aussi: [note-intention, synopsis, fiche-technique]
+voir-aussi: [synopsis, fiche-technique]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

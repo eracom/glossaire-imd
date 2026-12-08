@@ -4,7 +4,7 @@ fr: "Marketing direct"
 en: "Direct marketing"
 de: "Direktmarketing"
 categories: [com]
-voir-aussi: [call-to-action, segmentation, multichannel-marketing]
+voir-aussi: [call-to-action, segmentation]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

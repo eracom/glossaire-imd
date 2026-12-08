@@ -4,16 +4,14 @@ fr: "Push / pull marketing"
 en: "Push / pull marketing"
 de: "Push- / Pull-Marketing"
 categories: [com]
-voir-aussi: [marketing-direct, call-to-action, seo, storytelling-web, marque]
+voir-aussi: [marketing-direct, call-to-action, seo, marque]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
 sources:
   - source: baudin-lexique-marketing
-    citation-fr: "Le push marketing ou stratégie de push est la démarche qui consiste à pousser le produit vers les consommateurs. Les actions de push marketing peuvent se faire directement à destination des consommateurs ou passer par l’intermédiaire de la distribution."
-  - source: baudin-lexique-marketing
-    citation-fr: "Le pull marketing ou stratégie pull regroupe les actions ayant pour but de faire venir les consommateurs vers le produit. Le pull marketing se traduit essentiellement par la communication publicitaire média et par les campagnes de marketing direct."
+    citation-fr: "Le push marketing ou stratégie de push est la démarche qui consiste à pousser le produit vers les consommateurs. Les actions de push marketing peuvent se faire directement à destination des consommateurs ou passer par l’intermédiaire de la distribution. […] Le pull marketing ou stratégie pull regroupe les actions ayant pour but de faire venir les consommateurs vers le produit. Le pull marketing se traduit essentiellement par la communication publicitaire média et par les campagnes de marketing direct."
 ---
 Deux stratégies opposées pour vendre. Le push marketing pousse le produit vers le client : promotions, présentoirs en magasin, démarchage, e-mails ou notifications envoyés sans que la personne l'ait demandé, pour une vente rapide. Le pull marketing attire le public pour qu'il vienne de lui-même chercher la marque ou le produit, grâce à la notoriété, la publicité, les contenus utiles ou divertissants et le référencement.
 

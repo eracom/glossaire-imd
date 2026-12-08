@@ -4,7 +4,7 @@ fr: "Application web"
 en: "Web app"
 de: "Web-App"
 categories: [web, uiux]
-voir-aussi: [mobile-app, api]
+voir-aussi: [api]
 ne-pas-confondre: [native-app]
 sources:
   - source: back-office-glossaire

@@ -4,7 +4,7 @@ fr: "Tonalité de communication"
 en: "Tone of voice"
 de: "Tonalität"
 categories: [com]
-voir-aussi: [marque, valeurs, storytelling-web]
+voir-aussi: [marque, valeurs]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon

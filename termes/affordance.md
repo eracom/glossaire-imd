@@ -4,7 +4,7 @@ fr: "Affordance"
 en: "Affordance"
 de: "Affordanz"
 categories: [uiux]
-voir-aussi: [decouvrabilite, skeuomorphisme, flat-design]
+voir-aussi: [decouvrabilite, skeuomorphisme]
 ne-pas-confondre: []
 sources:
   - source: qualite-web

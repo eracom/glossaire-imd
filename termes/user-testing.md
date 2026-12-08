@@ -4,7 +4,7 @@ fr: "Test utilisateur"
 en: "User testing"
 de: "Usability-Test"
 categories: [uiux]
-voir-aussi: [prototype-interactif, user-research]
+voir-aussi: [prototype, user-research]
 ne-pas-confondre: [heuristic-evaluation]
 statut: brouillon
 statut-en: brouillon

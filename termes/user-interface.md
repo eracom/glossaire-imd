@@ -4,7 +4,7 @@ fr: "Interface utilisateur (UI)"
 en: "User interface (UI)"
 de: "Benutzeroberfläche (UI)"
 categories: [uiux]
-voir-aussi: [ui-component, styleguide]
+voir-aussi: [ui-component, design-system]
 ne-pas-confondre: [user-experience]
 sources:
   - source: skillcrush-99-terms
