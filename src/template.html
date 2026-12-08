@@ -494,7 +494,7 @@ function renderOpts(x, order) {
 }
 function drawQ() {
   const r = run, x = r.qs[r.i];
-  const order = x.auto ? shuffle(x.options.map((_, k) => k)) : x.options.map((_, k) => k);
+  const order = pickOrder(x);
   r.order = order; r.sel = new Set(); r.done = false;
   $('#v-run').style.setProperty('--c', `var(--${x.cats[0] || r.cat || 'ink'})`);
   $('#v-run').innerHTML = `<div class="qmeta"><span>${esc(r.title)}</span><span>Question ${r.i + 1} sur ${r.qs.length}${x.auto ? ' · automatique' : ''}</span></div>
@@ -515,10 +515,19 @@ function drawQ() {
   });
   $('#val').onclick = () => r.done ? next() : validate();
 }
-function isRight(x, sel) { return x.options.every((o, k) => o.correct === sel.has(k)); }
+/* Ordre des réponses : vrai/faux tel quel ; sinon mélangé à chaque affichage, et au plus 4 réponses montrées (dont au moins une juste). */
+function pickOrder(x) {
+  const all = x.options.map((_, k) => k);
+  if (x.type === 'vrai-faux') return all;
+  let o = shuffle(all).slice(0, 4);
+  if (!o.some(k => x.options[k].correct)) { const ok = shuffle(all.filter(k => x.options[k].correct)); if (ok.length) o[o.length - 1] = ok[0]; }
+  return shuffle(o);
+}
+/* Juste = exactement les bonnes réponses parmi celles affichées. */
+function isRight(x, sel, shown) { return shown.every(k => x.options[k].correct === sel.has(k)); }
 function validate() {
-  const r = run, x = r.qs[r.i], ok = isRight(x, r.sel);
-  r.answers.push({ x, sel: new Set(r.sel), ok });
+  const r = run, x = r.qs[r.i], ok = isRight(x, r.sel, r.order);
+  r.answers.push({ x, sel: new Set(r.sel), shown: r.order, ok });
   if (r.mode === 'test') return next();
   r.done = true;
   $('#v-run').querySelectorAll('.opt').forEach(b => { const o = x.options[+b.dataset.k]; b.disabled = true; if (o.correct) b.classList.add('good'); else if (r.sel.has(+b.dataset.k)) b.classList.add('bad'); });
@@ -533,12 +542,12 @@ function results() {
   if (!r.retry && (!prev || good / total > +prev.split(' / ')[0] / +prev.split(' / ')[1])) store(bestKey(r.key.replace(/^quiz-/, '')), score);
   const wrong = r.answers.filter(a => !a.ok);
   const ansText = (x, set) => [...set].map(k => optText(x.options[k])).join(' ; ') || '—';
-  const right = x => x.options.map((o, k) => o.correct ? k : -1).filter(k => k >= 0);
+  const right = a => a.shown.filter(k => a.x.options[k].correct);
   $('#v-run').innerHTML = `<div class="qmeta"><span>${esc(r.title)}</span><span>Terminé · mode ${r.mode === 'test' ? 'test' : 'révision'}</span></div><div class="bar"><i style="width:100%"></i></div>
    <p class="score">${score}</p><p class="lead">${good === total ? 'Sans faute.' : wrong.length === 1 ? 'Une seule erreur, à revoir ci-dessous.' : wrong.length + ' erreurs, à revoir ci-dessous.'}</p>
    <div class="acts" style="margin-top:0">${wrong.length ? '<button class="btn main" id="redo">Refaire seulement les erreurs</button>' : ''}<button class="btn" id="again">Recommencer</button><a class="btn" href="#quiz">Tous les quiz</a></div>
    ${wrong.length ? `<ul class="review">${wrong.map(a => `<li><b>${a.x.gen === 'def' ? 'Définition de « ' + esc(BY[a.x.term].fr) + ' »' : md(a.x.question)}</b>
-     <div class="ans">Votre réponse : ${md(ansText(a.x, a.sel))}<br>Bonne réponse : ${md(ansText(a.x, new Set(right(a.x))))}</div>
+     <div class="ans">Votre réponse : ${md(ansText(a.x, a.sel))}<br>Bonne réponse : ${md(ansText(a.x, new Set(right(a))))}</div>
      <p style="margin:8px 0 0">${md(explain(a.x))}</p><div class="chips" style="margin-top:8px">${a.x.terms.map(id => chip(id)).join('')}</div></li>`).join('')}</ul>` : ''}`;
   const redo = $('#redo'); if (redo) redo.onclick = () => { run = { ...r, qs: wrong.map(a => a.x), i: 0, answers: [], retry: true }; drawQ(); };
   $('#again').onclick = () => { const n = buildRun(r.key); if (n) { run = n; startScreen(n); } };

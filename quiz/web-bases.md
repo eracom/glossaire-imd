@@ -2,11 +2,12 @@
 id: web-bases
 titre: Web — bases
 matiere: web
-termes: [cms, ftp, hosting, seo, open-source, creative-commons]
+termes: [html, url, cms, ftp, hosting, seo, open-source, creative-commons]
 niveau: 1
 # Q1 à Q6 proposées par Manuel le 2026-12-08 (bonnes réponses déduites, non indiquées par lui).
 # Q3 et Q4 étaient en Oui/Non : reformulées en Vrai/Faux.
 # Q7 : bonnes réponses données par Manuel.
+# Q8 (hypertexte) proposée par Manuel le 2026-12-08, bonne réponse déduite.
 # À vérifier : Q6, ACF comptée juste (création de taxonomies depuis ACF 6.1, 2023).
 ---
 
@@ -100,4 +101,18 @@ niveau: 1
 <details>
   <summary>Voir la réponse</summary>
   <p>La GPL garantit l'accès au code source, et ce qui en dérive (comme une extension WordPress distribuée) doit rester sous GPL. Elle permet en revanche l'usage commercial, et on peut modifier le code pour un client sans le publier : l'obligation de partager ne s'applique que si on distribue le logiciel.</p>
+</details>
+
+---
+
+**8. Le mot « hypertexte » désigne :**
+
+- [x] le concept d'un texte avec des liens ou des références vers d'autres textes
+- [ ] le concept d'un texte transmis de façon électronique ou informatique
+- [ ] le texte sans mise en forme
+- [ ] le texte avec mise en forme
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Un hypertexte relie des textes entre eux par des liens qu'on peut suivre. C'est le principe du web, et le « HT » de HTML (HyperText Markup Language) et de HTTP.</p>
 </details>
