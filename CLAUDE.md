@@ -1,16 +1,20 @@
 # Glossaire IMD — notes pour Claude Code
 
-Site pédagogique de l'Eracom (formation interactive media design) : glossaire FR/EN/DE + quiz. Public : enseignants et apprenants. Tout le contenu et l'interface sont en français.
+Site pédagogique de l'Eracom (formation interactive media design) : glossaire FR/EN/DE + quiz. Public : enseignants et apprenants. L'interface et les quiz rédigés sont en français ; les fiches sont en français (référence) avec traductions anglaise et allemande.
+
+Site publié : https://code.eracom-pedagogique.ch/glossaire-imd/ (dépôt : eracom/glossaire-imd).
 
 ## Architecture
 - Site statique sans framework : `src/template.html` contient tout le HTML, le CSS et le JavaScript. `scripts/build.py` y injecte les données (`__DATA__`, `__QUIZ__`) et écrit `dist/index.html`.
 - Sources de contenu : `termes/*.md` (front matter YAML + définition française, puis sections facultatives `## EN` et `## DE` ; statut par langue : `statut`, `statut-en`, `statut-de`), `quiz/*.md` (format cours-web, bonne réponse `[x]`, explication dans `<details>`), `categories.yml`.
-- Publication : GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages, à chaque push sur `main`. Les PR ne font que la vérification.
+- Publication : GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages (domaine personnalisé ci-dessus), à chaque push sur `main`. Les PR ne font que la vérification. Sont publiés : `index.html`, `glossaire.json`, `quiz.json`, `exports/*.gift.txt`.
+- Le site est servi dans un sous-dossier (`/glossaire-imd/`) : n'utiliser que des chemins relatifs, jamais de lien commençant par `/`.
 - Navigation par hash : `#<id-terme>` fiche, `#quiz`, `#quiz-<id>` (quiz rédigé), `#quiz-glossaire[-<matière>]` (généré), `#test-<id-terme>`, `#composer`.
-- Les questions « automatiques » sont générées dans le navigateur à partir des fiches (définition → terme, terme → définition, équivalent anglais), de façon déterministe (graine = id du terme). Les leurres viennent d'abord de `ne-pas-confondre`.
+- Les questions « automatiques » sont générées dans le navigateur à partir des fiches dans la langue choisie (définition → terme, terme → définition, traduction : FR→EN, EN→FR, DE→FR), de façon déterministe (graine = id du terme). Les leurres viennent d'abord de `ne-pas-confondre`.
 
 ## Commandes
-- `python3 scripts/build.py` construit ; `--check` vérifie seulement. Toujours lancer après une modification de données ou du gabarit.
+- `pip install pyyaml` (seule dépendance).
+- `python3 scripts/build.py` construit ; `--check` vérifie seulement. Toujours lancer après une modification de données ou du gabarit, et corriger toute « ERREUR » avant de committer (elle ferait échouer la publication).
 - Pour vérifier l'affichage : ouvrir `dist/index.html` (fonctionne en `file://`).
 
 ## Conventions

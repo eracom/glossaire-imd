@@ -2,7 +2,7 @@
 
 Glossaire et quiz de la formation en interactive media design (Eracom) : le vocabulaire en français avec ses équivalents anglais et allemands, des quiz rédigés par les enseignants et des quiz générés depuis le glossaire.
 
-Site : https://eracom.github.io/glossaire-imd/
+Site : https://code.eracom-pedagogique.ch/glossaire-imd/
 
 ## Contenu
 
@@ -49,7 +49,7 @@ Der vertikale Abstand zwischen zwei Textzeilen…
 - `note` (facultatif) : un point à vérifier, affiché sur la fiche.
 - « ne pas confondre » est rendu réciproque automatiquement.
 
-Les fiches peuvent s'éditer directement sur github.com (crayon ✎), le site se met à jour tout seul après chaque modification sur `main`.
+Les fiches peuvent s'éditer directement sur github.com (crayon ✎) : le site se met à jour tout seul une ou deux minutes après chaque modification sur `main` (suivi dans l'onglet **Actions**). Si la construction échoue, le journal de l'étape « python3 scripts/build.py » indique le fichier en cause.
 
 ## Ajouter un quiz
 
@@ -76,7 +76,21 @@ termes: [css-grid, flexbox, css]
 ---
 ```
 
-Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples.
+- `matiere` : une clé de `categories.yml` (`com`, `graph`, `uiux`, `web`, `av`).
+- `termes` : les `id` des fiches concernées ; le quiz apparaît alors dans « Questions liées » sur ces fiches.
+- Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Chaque question doit avoir au moins une bonne réponse cochée.
+
+## Fichiers publiés
+
+En plus du site, la construction publie :
+
+| Adresse | Contenu |
+|---|---|
+| [`glossaire.json`](https://code.eracom-pedagogique.ch/glossaire-imd/glossaire.json) | toutes les fiches (FR/EN/DE) |
+| [`quiz.json`](https://code.eracom-pedagogique.ch/glossaire-imd/quiz.json) | tous les quiz rédigés |
+| `exports/<id-du-quiz>.gift.txt` | chaque quiz rédigé au format GIFT, à importer dans Moodle (Banque de questions › Importer) |
+
+Pour une sélection de questions (rédigées ou automatiques) en GIFT, Kahoot ou Markdown, utiliser la page **Composer** du site.
 
 ## Construire en local
 
