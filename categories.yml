@@ -1,0 +1,7 @@
+# Matières du glossaire : clé (utilisée dans les fiches) → libellé affiché.
+# La couleur de chaque clé est définie dans src/template.html (--com, --graph, …).
+com: Communication, marketing
+graph: Graphisme, typographie
+uiux: UI, UX
+web: Web, code
+av: Photo, vidéo, audio

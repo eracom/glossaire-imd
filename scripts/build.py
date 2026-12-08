@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Construit le site Glossaire IMD.
+
+Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives) et quiz/*.md (format cours-web avec [x]),
+vérifie les données, puis écrit dans dist/ :
+  - index.html          le site complet (données intégrées, fonctionne aussi en file://)
+  - glossaire.json      toutes les fiches
+  - quiz.json           tous les quiz rédigés
+  - exports/<quiz>.gift.txt  chaque quiz rédigé au format GIFT (Moodle)
+
+Usage : python3 scripts/build.py          construit
+        python3 scripts/build.py --check  vérifie seulement (échoue en cas d'erreur)
+"""
+import html, json, pathlib, re, sys
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = ROOT / 'dist'
+STATUTS = {'brouillon', 'valide'}
+LANGS = ['fr', 'en', 'de']          # le français est la langue de référence, obligatoire
+errors, warnings = [], []
+missing = {l: 0 for l in LANGS[1:]}
+
+def split_langs(body, fname):
+    """Le texte avant le premier « ## XX » est le français ; chaque « ## EN », « ## DE »… ouvre une langue."""
+    parts = re.split(r'^##\s+([A-Za-z]{2})\s*$', body, flags=re.M)
+    defs = {'fr': parts[0].strip()}
+    for code, text in zip(parts[1::2], parts[2::2]):
+        code = code.lower()
+        if code not in LANGS or code == 'fr':
+            errors.append(f'{fname} : section « ## {code.upper()} » inconnue (attendu : {", ".join(l.upper() for l in LANGS[1:])})'); continue
+        if text.strip(): defs[code] = text.strip()
+    return defs
+
+def front_matter(path):
+    txt = path.read_text(encoding='utf-8')
+    m = re.match(r'^---\n(.*?)\n---\n(.*)$', txt, re.S)
+    if not m:
+        errors.append(f'{path.name} : en-tête --- manquant'); return {}, ''
+    return yaml.safe_load(m.group(1)) or {}, m.group(2).strip()
+
+def load_terms(cats):
+    terms = []
+    for f in sorted((ROOT / 'termes').glob('*.md')):
+        fm, body = front_matter(f)
+        if not fm: continue
+        defs = split_langs(body, f.name)
+        statuts = {l: fm.get('statut' if l == 'fr' else f'statut-{l}', 'brouillon') for l in LANGS if defs.get(l)}
+        t = dict(id=fm.get('id'), fr=fm.get('fr'), en=fm.get('en', ''), de=fm.get('de', ''),
+                 categories=fm.get('categories') or [], voir=fm.get('voir-aussi') or [],
+                 confondre=fm.get('ne-pas-confondre') or [], statut=statuts.get('fr', 'brouillon'),
+                 note=fm.get('note'), definition=defs.get('fr', ''), defs=defs, statuts=statuts)
+        for l in LANGS[1:]:
+            if not defs.get(l): missing[l] += 1
+        if t['id'] != f.stem: errors.append(f'{f.name} : id « {t["id"]} » différent du nom de fichier')
+        for k in ('fr', 'definition'):
+            if not t[k]: errors.append(f'{f.name} : champ « {k} » vide')
+        for c in t['categories']:
+            if c not in cats: errors.append(f'{f.name} : matière inconnue « {c} »')
+        if not t['categories']: errors.append(f'{f.name} : aucune matière')
+        for l, st in statuts.items():
+            if st not in STATUTS: errors.append(f'{f.name} : statut{"" if l == "fr" else "-" + l} « {st} » (attendu : {", ".join(sorted(STATUTS))})')
+        terms.append(t)
+    ids = {t['id'] for t in terms}
+    by = {t['id']: t for t in terms}
+    for t in terms:
+        for k, label in (('voir', 'voir-aussi'), ('confondre', 'ne-pas-confondre')):
+            for x in t[k]:
+                if x not in ids: warnings.append(f'{t["id"]}.md : {label} « {x} » ne correspond à aucune fiche (ignoré)')
+            t[k] = [x for x in t[k] if x in ids and x != t['id']]
+    for t in terms:  # « ne pas confondre » est toujours réciproque
+        for x in t['confondre']:
+            if t['id'] not in by[x]['confondre']: by[x]['confondre'].append(t['id'])
+    for t in terms:
+        t['voir'] = [x for x in t['voir'] if x not in t['confondre']]
+    return terms
+
+def strip_html(s):
+    return html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</?code>', '`', s))).strip()
+
+def load_quiz(path, ids, cats):
+    fm, body = front_matter(path)
+    if not fm: return None
+    for k in ('id', 'titre', 'matiere'):
+        if not fm.get(k): errors.append(f'quiz/{path.name} : champ « {k} » manquant')
+    if fm.get('matiere') not in cats: errors.append(f'quiz/{path.name} : matière inconnue « {fm.get("matiere")} »')
+    fm['termes'] = fm.get('termes') or []
+    for x in fm['termes']:
+        if x not in ids: warnings.append(f'quiz/{path.name} : terme « {x} » inconnu (ignoré)')
+    fm['termes'] = [x for x in fm['termes'] if x in ids]
+    qs = []
+    for block in re.split(r'\n-{3,}\n', body):
+        m = re.search(r'\*\*(?:\d+\.\s*)?(.+?)\*\*', block)
+        if not m: continue
+        opts = [(x == 'x', o.strip()) for x, o in re.findall(r'^- \[( |x|X)\] (.+)$', block, re.M)]
+        d = re.search(r'<details>.*?</summary>(.*?)</details>', block, re.S)
+        labels = [o.rstrip('.').lower() for _, o in opts]
+        n_ok = sum(c for c, _ in opts)
+        typ = 'ouverte' if not opts else 'vrai-faux' if labels == ['vrai', 'faux'] else 'qcm-multiple' if n_ok > 1 else 'qcm'
+        q = dict(id=f"{fm['id']}-{len(qs) + 1}", type=typ, question=m.group(1).strip(),
+                 options=[dict(texte=o, correct=c) for c, o in opts], explication=strip_html(d.group(1)) if d else '')
+        if opts and n_ok == 0: errors.append(f'quiz/{path.name} : question {len(qs) + 1} sans bonne réponse cochée [x]')
+        qs.append(q)
+    fm['questions'] = [q for q in qs if q['type'] != 'ouverte']  # le site ne gère pas encore les questions ouvertes
+    return fm
+
+def gift(quiz):
+    e = lambda s: re.sub(r'([~=#{}:])', r'\\\1', s)
+    out = [f"$CATEGORY: $course$/{quiz['matiere']}/{quiz['id']}", '']
+    for q in quiz['questions']:
+        head = f"::{q['id']}::[markdown]{e(q['question'])}"
+        fb = f"####{e(q['explication'])}" if q['explication'] else ''
+        if q['type'] == 'vrai-faux':
+            out.append(f"{head} {{{'TRUE' if q['options'][0]['correct'] else 'FALSE'}{fb}}}")
+        else:
+            n = sum(o['correct'] for o in q['options'])
+            w = lambda o: ('=' if o['correct'] else '~') if n == 1 else (f"~%{100 // n}%" if o['correct'] else '~%-100%')
+            out.append(head + ' {\n' + '\n'.join(f"  {w(o)}{e(o['texte'])}" for o in q['options']) + f"\n  {fb}\n}}")
+        out.append('')
+    return '\n'.join(out)
+
+def embed(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+def main():
+    cats = yaml.safe_load((ROOT / 'categories.yml').read_text(encoding='utf-8'))
+    terms = load_terms(cats)
+    ids = {t['id'] for t in terms}
+    quizzes = [q for q in (load_quiz(f, ids, cats) for f in sorted((ROOT / 'quiz').glob('*.md'))) if q]
+    for w in warnings: print('attention :', w)
+    for l, n in missing.items():
+        if n: print(f'info : {n} fiche(s) sans définition {l.upper()} (le site affiche le français)')
+    for e in errors: print('ERREUR :', e)
+    if errors: sys.exit(1)
+    print(f'{len(terms)} termes, {len(quizzes)} quiz, {sum(len(q["questions"]) for q in quizzes)} questions rédigées')
+    if '--check' in sys.argv: return
+    terms.sort(key=lambda t: t['fr'].lower())
+    data = {'categories': cats, 'termes': terms}
+    DIST.mkdir(exist_ok=True); (DIST / 'exports').mkdir(exist_ok=True)
+    page = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
+    page = page.replace('__DATA__', embed(data)).replace('__QUIZ__', embed(quizzes))
+    (DIST / 'index.html').write_text(page, encoding='utf-8')
+    (DIST / 'glossaire.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    (DIST / 'quiz.json').write_text(json.dumps(quizzes, ensure_ascii=False, indent=1), encoding='utf-8')
+    for q in quizzes:
+        (DIST / 'exports' / f"{q['id']}.gift.txt").write_text(gift(q), encoding='utf-8')
+    print('→ dist/index.html')
+
+if __name__ == '__main__':
+    main()

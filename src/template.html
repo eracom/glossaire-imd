@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossaire IMD</title>
+<meta name="claude:search" content="Glossaire et quiz de la formation en interactive media design : communication, graphisme et typographie, UI/UX, web et code, photo, vidéo et audio. On cherche un terme et ouvre sa fiche, ou on se teste avec des quiz rédigés par les enseignants et des quiz générés depuis les définitions, avec score et corrigé. Un mode Composer permet de choisir des questions et de les copier pour Moodle (GIFT), Kahoot ou en Markdown. Mise en page de dictionnaire suisse à onglets de couleur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: précis, calme, outil de référence d'école
+   IDEA: un dictionnaire imprimé à onglets de couleur (encoches) et index A–Z sur la tranche, avec son cahier d'exercices
+   PICTURE: la bande des cinq onglets de matière + l'index alphabétique ; en quiz, la question elle-même, en grand
+   COLOUR and TYPE: blanc / noir, cinq couleurs de matière franches ; Schibsted Grotesk (titres, interface) + Source Serif 4 (définitions)
+   LAYOUT: en-tête outil (vues, recherche, onglets), liste alphabétique en colonnes, fiche, quiz en une colonne */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111214,#f1f1ee);--mute:light-dark(#5d6066,#a3a6ab);--line:light-dark(#e3e3e0,#2b2d31);--soft:light-dark(#f4f4f1,#1b1c1f);
+--com:light-dark(#e2470d,#ff7a45);--graph:light-dark(#d1006f,#ff5aa8);--uiux:light-dark(#1f4fff,#7c9bff);--web:light-dark(#6b2fd6,#b18cff);--av:light-dark(#b37400,#ffbf3c);--draft:light-dark(#8a5a00,#ffcf6b);--ok:light-dark(#0b7a3b,#4fd18b);--ko:light-dark(#c4171d,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,textarea{font:inherit;color:inherit}
+code{font:.92em/1.3 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--uiux);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);padding:24px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 a{text-decoration:none}
+.sub{color:var(--mute);margin:6px 0 0;max-width:60ch}
+.draft{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--draft);border:1px solid currentColor;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.auto{color:var(--uiux)}
+.views{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+.views a{text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;border:2px solid transparent}
+.views a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.views a:not([aria-current=page]):hover{border-color:var(--ink)}
+.search{display:flex;gap:10px;margin:16px 0 16px;flex-wrap:wrap}
+.search input{flex:1 1 260px;font-size:18px;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);min-height:50px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;padding:0 14px;min-height:46px;cursor:pointer;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.tab{flex:1 0 auto;border:0;background:none;cursor:pointer;padding:12px 16px 10px;text-align:left;border-top:6px solid var(--c,var(--ink));opacity:.45;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.tab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tab[aria-pressed=true]{opacity:1;background:var(--soft)}
+.tab:hover{opacity:1}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1><a href="#">Glossaire IMD</a></h1>
+    <p class="sub">Le vocabulaire de la formation en interactive media design, en français avec ses équivalents anglais et allemands, et des quiz pour s'entraîner.</p>
+   </div>
+   <span class="draft" id="drafts"></span>
+  </div>
+  <nav class="views" aria-label="Vues"><a href="#" data-v="defs">Définitions</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#composer" data-v="composer">Composer</a></nav>
+  <div class="search" id="searchbar">
+   <input id="q" type="search" placeholder="Chercher un terme, en français, anglais ou allemand…" aria-label="Chercher" autocomplete="off">
+   <div class="lang" role="group" aria-label="Langue des entrées">
+    <button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button><button data-l="de" aria-pressed="false">DE</button>
+   </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Matières"></nav>
+ </div>
+</header>
+
+<style>
+.az{display:flex;flex-wrap:wrap;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+.az a,.az span{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15px}
+.az a:hover{background:var(--soft)}
+.az span{color:var(--line)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px;padding:14px 0 0}
+.meta label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.meta input{width:18px;height:18px;accent-color:var(--ink)}
+.list{columns:3 320px;column-gap:40px;padding:8px 0 64px}
+.letter{break-after:avoid;font-size:40px;font-weight:800;line-height:1;margin:28px 0 8px;padding-top:4px;border-top:2px solid var(--ink)}
+.item{break-inside:avoid;display:block;text-decoration:none;padding:9px 0 10px;border-bottom:1px solid var(--line)}
+.item:hover .t{text-decoration:underline;text-underline-offset:3px}
+.t{font-weight:600;font-size:17px;line-height:1.3}
+.alt{color:var(--mute);font-size:14px;line-height:1.35}
+.dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c)}
+.pre{font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.full .pre{display:block;-webkit-line-clamp:unset;color:var(--ink)}
+.empty{padding:48px 0;font-size:18px}
+.linkbtn{border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+</style>
+<main id="v-defs" class="view wrap">
+ <nav class="az" id="az" aria-label="Index alphabétique"></nav>
+ <div class="meta"><span id="count"></span><label><input type="checkbox" id="full"> Afficher les définitions complètes</label></div>
+ <div class="list" id="list"></div>
+</main>
+
+<style>
+.fiche{padding-block:28px 72px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;min-height:44px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 56px;margin-top:8px}
+.card h2{font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:6px 0 14px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.eq{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 22px;font-size:17px}
+.eq dt{font-weight:800;color:var(--mute);font-size:13px;padding-top:4px}
+.eq dd{margin:0}
+.def{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;max-width:62ch;margin:0}
+.note{margin:22px 0 0;padding:12px 16px;border-left:4px solid var(--draft);background:var(--soft);font-size:15px;max-width:62ch}
+.side{border-top:6px solid var(--c,var(--ink));padding-top:14px;font-size:15px}
+.side h3{font-size:13px;color:var(--mute);margin:18px 0 6px;font-weight:600}
+.side h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;text-decoration:none;min-height:34px;line-height:1.2;background:none;cursor:pointer}
+a.chip:hover,button.chip:hover{border-color:var(--ink)}
+.chip.no{border-style:dashed}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn{border:2px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{opacity:.85}
+.btn:disabled{opacity:.35;cursor:default;background:none;color:inherit}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+.pn a{text-decoration:none;max-width:45%}
+.pn small{display:block;color:var(--mute)}
+.soon{color:var(--mute);font-size:14px}
+.qlinks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qlinks a{text-decoration:none}.qlinks a:hover{text-decoration:underline}
+@media(max-width:820px){.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-fiche" class="view fiche wrap" aria-live="polite"></section>
+
+<style>
+.qhome{padding-block:28px 72px}
+.qhome h2,.comp h2{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:36px}
+.qcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:1px solid var(--line);border-top:6px solid var(--c,var(--ink));border-radius:4px 4px 10px 10px;padding:14px 16px 16px;min-height:150px}
+.qcard:hover{border-color:var(--ink);border-top-color:var(--c,var(--ink))}
+.qcard b{font-size:19px;line-height:1.25}
+.qcard .soon{margin-top:auto}
+.qcard .best{font-size:14px;font-weight:600}
+h3.sec{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 10px}
+</style>
+<section id="v-quiz" class="view qhome wrap"></section>
+
+<style>
+.run{padding-block:24px 72px;max-width:820px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--c,var(--ink));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.qtext{font-size:clamp(22px,3.2vw,30px);line-height:1.25;font-weight:600;margin:22px 0 18px;text-wrap:balance}
+.qdef{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.55;margin:-6px 0 20px;padding:14px 18px;background:var(--soft);border-radius:10px}
+.mask{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--mute);height:1em;vertical-align:-.1em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:13px 16px;cursor:pointer;min-height:54px;font-size:17px;line-height:1.4}
+.opt .box{flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:50%;margin-top:1px;display:grid;place-items:center}
+.opt.multi .box{border-radius:5px}
+.opt[aria-pressed=true]{border-color:var(--ink)}
+.opt[aria-pressed=true] .box{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.opt.serif{font-family:"Source Serif 4",Georgia,serif;font-size:16px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.opt.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 9%,var(--bg))}
+.opt:disabled{cursor:default;color:inherit}
+.fb{margin-top:18px;padding:14px 18px;border-left:5px solid var(--c);background:var(--soft);border-radius:0 10px 10px 0}
+.fb b{display:block;margin-bottom:4px}
+.fb .chips{margin-top:10px}
+.score{font-size:clamp(48px,9vw,88px);font-weight:800;line-height:1;margin:18px 0 4px}
+.review{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.review li{border:1px solid var(--line);border-left:5px solid var(--ko);border-radius:0 10px 10px 0;padding:12px 16px}
+.review .ans{color:var(--mute);font-size:15px;margin-top:4px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.modes label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;flex:1 1 240px}
+.modes label:has(input:checked){border-color:var(--ink)}
+.modes input{margin-top:4px;accent-color:var(--ink)}
+.modes small{display:block;color:var(--mute)}
+</style>
+<section id="v-run" class="view run wrap" aria-live="polite"></section>
+
+<style>
+.comp{padding-block:28px 72px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:42px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sticky{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sticky .n{font-weight:700;margin-right:auto}
+.qrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.qrow input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
+.qrow .src{font-size:13px;color:var(--mute)}
+.qrow .good{color:var(--ok);font-size:14px}
+.out{width:100%;min-height:220px;margin-top:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--soft)}
+@media(max-width:600px){.sticky .n{width:100%}}
+</style>
+<section id="v-composer" class="view comp wrap"></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<footer><div class="wrap">Glossaire IMD · Eracom. Les fiches marquées « brouillon » sont un premier jet à relire ; les questions marquées « automatique » sont générées à partir du glossaire.</div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script id="quizzes" type="application/json">__QUIZ__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const QZ = JSON.parse(document.getElementById('quizzes').textContent);
+const T = D.termes, C = D.categories, BY = Object.fromEntries(T.map(t => [t.id, t]));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem('gl-' + k)) : localStorage.setItem('gl-' + k, v); } catch (e) {} return v; };
+let lang = store('lang') || 'fr', cat = store('cat') || '', q = '';
+if (!['fr','en','de'].includes(lang)) lang = 'fr';
+if (cat && !C[cat]) cat = '';
+const name = t => t[lang] || t.fr;
+const dl = t => t.defs[lang] || t.defs.fr;            // définition dans la langue choisie, sinon le français
+const fallback = t => lang !== 'fr' && !t.defs[lang];
+const stOf = t => fallback(t) ? t.statut : (t.statuts[lang] || 'brouillon');
+const LNAME = { fr: 'français', en: 'anglais', de: 'allemand' };
+const QSTR = {
+  fr: { def: 'Quel terme correspond à cette définition ?', term: x => `Quelle définition correspond à « ${x} » ?`, tr: (x, l) => `Comment dit-on « ${x} » en ${({ fr: 'français', en: 'anglais', de: 'allemand' })[l]} ?` },
+  en: { def: 'Which term matches this definition?', term: x => `Which definition matches “${x}”?`, tr: (x, l) => `What is “${x}” in ${({ fr: 'French', en: 'English', de: 'German' })[l]}?` },
+  de: { def: 'Welcher Begriff passt zu dieser Definition?', term: x => `Welche Definition passt zu «${x}»?`, tr: (x, l) => `Wie heisst «${x}» auf ${({ fr: 'Französisch', en: 'Englisch', de: 'Deutsch' })[l]}?` } };
+const TARGET = { fr: 'en', en: 'fr', de: 'fr' };   // langue d'arrivée des questions de traduction
+const others = t => ['fr','en','de'].filter(l => l !== lang).map(l => t[l]).filter((v, i, a) => v && v !== name(t) && a.indexOf(v) === i).join(' · ');
+const dots = t => '<span class="dots">' + t.categories.map(c => `<i class="dot" style="--c:var(--${c})" title="${esc(C[c])}"></i>`).join('') + '</span>';
+const letterOf = t => { const L = norm(name(t)).replace(/[^a-z]/g, '')[0]; return L ? L.toUpperCase() : '#'; };
+const firstSentence = s => { const m = s.match(/^.{40,}?[.!?](?=\s|$)/); return m ? m[0] : s; };
+const bestKey = id => 'best-' + id;
+
+/* ---------- questions ---------- */
+function seeded(str) { let h = 1779033703; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 3432918353); return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+const shuffle = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function maskTokens(t) {
+  const s = new Set();
+  for (const v of [t.fr, t.en, t.de]) { s.add(v.trim()); for (const p of v.split(/[\/()·–,]/)) { const x = p.trim(); if (x.length >= 3 || /^[A-Z0-9]{2,}$/.test(x)) s.add(x); } }
+  return [...s].filter(Boolean).sort((a, b) => b.length - a.length);
+}
+function maskRaw(text, t, rep) {
+  let out = text;
+  for (const tok of maskTokens(t)) out = out.replace(new RegExp('(?<![\\p{L}\\p{N}])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|x)?(?![\\p{L}\\p{N}])', 'giu'), rep);
+  return out;
+}
+const masked = (text, t) => esc(maskRaw(text, t, '\u0001')).replace(/\u0001/g, '<span class="mask" aria-label="terme masqué"></span>');
+function distractors(t, r, n = 3, ok = () => true) {
+  const pick = [], seen = new Set([t.id]);
+  for (const id of t.confondre.concat(t.voir)) { const x = BY[id]; if (x && ok(x) && !seen.has(id) && pick.length < 1) { pick.push(x); seen.add(id); } }
+  const pool = shuffle(T.filter(x => !seen.has(x.id) && ok(x) && x.categories.some(c => t.categories.includes(c))), r);
+  for (const x of pool) { if (pick.length >= n) break; pick.push(x); seen.add(x.id); }
+  return pick;
+}
+const base = v => norm(String(v).split('(')[0]).trim();
+const differs = (t, a, b) => base(t[a]) !== base(t[b]) && !norm(t[b]).includes(norm(t[a].split(' ')[0]));
+function genQuestions(t) {
+  const out = [], S = QSTR[lang], to = TARGET[lang];
+  { const r = seeded('gd' + t.id), ds = distractors(t, r);
+    out.push({ id: 'gd-' + t.id, gen: 'def', term: t.id, type: 'qcm', auto: true, terms: [t.id], cats: t.categories,
+      question: S.def, defFor: t.id,
+      options: shuffle([t, ...ds], r).map(x => ({ termId: x.id, correct: x.id === t.id })) }); }
+  { const r = seeded('gt' + t.id), ds = distractors(t, r);
+    out.push({ id: 'gt-' + t.id, gen: 'term', term: t.id, type: 'qcm', auto: true, terms: [t.id], cats: t.categories,
+      question: S.term(name(t)),
+      options: shuffle([t, ...ds], r).map(x => ({ defOf: x.id, correct: x.id === t.id })) }); }
+  if (differs(t, lang, to)) { const r = seeded('ge' + t.id), ds = distractors(t, r, 3, x => differs(x, lang, to) && base(x[to]) !== base(t[to]));
+    if (ds.length === 3) out.push({ id: 'ge-' + t.id, gen: 'tr', term: t.id, type: 'qcm', auto: true, terms: [t.id], cats: t.categories,
+      question: S.tr(name(t), to),
+      options: shuffle([t, ...ds], r).map(x => ({ text: x[to], correct: x.id === t.id })) }); }
+  return out;
+}
+let GEN = [];
+const rebuildGen = () => { GEN = T.flatMap(genQuestions); };
+rebuildGen();
+const AUTH = QZ.flatMap(z => z.questions.map(x => ({ ...x, auto: false, quiz: z.id, quizTitle: z.titre, terms: z.termes, cats: [z.matiere] })));
+// textual form of any question (for display, exports)
+function optText(o) { return o.text ?? o.texte ?? (o.termId ? name(BY[o.termId]) : firstSentence(dl(BY[o.defOf]))); }
+function qPlain(x) { return x.gen === 'def' ? x.question + ' ' + maskRaw(firstSentence(dl(BY[x.term])), BY[x.term], '…') : x.question; }
+function explain(x) {
+  if (!x.auto) return x.explication || '';
+  const t = BY[x.term];
+  if (x.gen === 'tr') return `FR « ${t.fr} » · EN « ${t.en} » · DE « ${t.de} »`;
+  return `${name(t)} : ${firstSentence(dl(t))}`;
+}
+
+/* ---------- vues et filtres ---------- */
+const tabs = $('#tabs');
+function drawTabs() {
+  const n = c => T.filter(t => !c || t.categories.includes(c)).length;
+  tabs.innerHTML = [['', 'Toutes les matières']].concat(Object.entries(C)).map(([k, v]) =>
+    `<button class="tab" data-c="${k}" style="--c:var(--${k || 'ink'})" aria-pressed="${k === cat}">${esc(v)}<small>${n(k)} termes</small></button>`).join('');
+}
+function setCat(c) { cat = c; store('cat', cat); drawTabs(); drawList(); if (view === 'quiz') drawQuizHome(); if (view === 'composer') drawComposer(); }
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; setCat(b.dataset.c); if (view === 'fiche') go(''); });
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.l; store('lang', lang);
+  document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  rebuildGen(); picked.clear();
+  drawList(); if (view === 'fiche' || view === 'quiz' || view === 'composer') route();
+}));
+$('#q').addEventListener('input', e => { q = norm(e.target.value.trim()); if (view === 'composer') drawComposer(); else { if (view !== 'defs') go(''); drawList(); } });
+$('#full').addEventListener('change', e => { $('#list').classList.toggle('full', e.target.checked); store('full', e.target.checked ? '1' : '0'); });
+if (store('full') === '1') { $('#full').checked = true; $('#list').classList.add('full'); }
+
+function match(t) {
+  if (cat && !t.categories.includes(cat)) return 0;
+  if (!q) return 1;
+  if ([t.fr, t.en, t.de].some(v => norm(v).includes(q))) return 2;
+  return Object.values(t.defs).some(d => norm(d).includes(q)) ? 1 : 0;
+}
+function drawList() {
+  const hits = T.map(t => [t, match(t)]).filter(x => x[1]);
+  hits.sort((a, b) => (q ? b[1] - a[1] : 0) || norm(name(a[0])).localeCompare(norm(name(b[0]))));
+  const rows = hits.map(x => x[0]);
+  $('#count').textContent = rows.length + (rows.length > 1 ? ' termes' : ' terme') + (cat ? ' · ' + C[cat] : '') + (q ? ' · recherche' : '');
+  let html = '', cur = '';
+  const letters = new Set();
+  for (const t of rows) {
+    const L = letterOf(t);
+    if (!q && L !== cur) { cur = L; letters.add(L); html += `<div class="letter" id="l-${L}">${L}</div>`; }
+    html += `<a class="item" href="#${esc(t.id)}"><span class="t">${esc(name(t))}</span>${dots(t)}<div class="alt">${esc(others(t))}</div><div class="pre">${esc(dl(t))}</div></a>`;
+  }
+  $('#list').innerHTML = html || `<p class="empty">Aucun terme ne correspond. <button class="linkbtn" id="reset">Tout afficher</button></p>`;
+  const r = $('#reset'); if (r) r.onclick = () => { $('#q').value = ''; q = ''; setCat(''); };
+  $('#az').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L => letters.has(L) ? `<a href="#l-${L}" data-l="${L}">${L}</a>` : `<span>${L}</span>`).join('');
+  $('#az').style.display = q ? 'none' : '';
+}
+$('#az').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById('l-' + a.dataset.l)?.scrollIntoView({behavior: 'smooth'}); });
+
+/* ---------- fiche ---------- */
+function chip(id, no) { const t = BY[id]; return t ? `<a class="chip${no ? ' no' : ''}" href="#${esc(id)}">${dots(t)}${esc(name(t))}</a>` : ''; }
+function drawFiche(t) {
+  const list = T.slice().sort((a, b) => norm(name(a)).localeCompare(norm(name(b))));
+  const i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
+  const back = T.filter(x => x.id !== t.id && x.voir.includes(t.id) && !t.voir.includes(x.id)).map(x => x.id);
+  const eq = [['FR', t.fr], ['EN', t.en], ['DE', t.de]].filter(([l]) => l.toLowerCase() !== lang);
+  const auth = QZ.filter(z => z.termes.includes(t.id));
+  const nGen = GEN.filter(g => g.term === t.id).length;
+  $('#v-fiche').innerHTML = `
+   <a class="back" href="#">← Tous les termes</a>
+   <div class="card">
+    <article>
+     ${stOf(t) === 'valide' ? '<span class="draft" style="color:var(--ok)">● Validé</span>' : '<span class="draft">● Brouillon à relire</span>'}
+     <h2>${esc(name(t))}</h2>
+     <dl class="eq">${eq.map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+     ${fallback(t) ? `<p class="note" style="margin:0 0 14px">Pas encore traduit en ${LNAME[lang]} : définition française affichée.</p>` : ''}
+     <p class="def" lang="${fallback(t) ? 'fr' : lang}">${esc(dl(t))}</p>
+     ${t.note ? `<p class="note"><b>À vérifier :</b> ${esc(t.note)}</p>` : ''}
+     <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><button class="btn" id="cp-link">Copier le lien</button><button class="btn" id="cp-md">Copier en Markdown</button><span id="cp-ok" class="soon" role="status"></span></div>
+    </article>
+    <aside class="side" style="--c:var(--${t.categories[0]})">
+     <h3>Matières</h3><div class="chips">${t.categories.map(c => `<button class="chip" data-c="${c}"><i class="dot" style="--c:var(--${c})"></i>${esc(C[c])}</button>`).join('')}</div>
+     ${t.voir.length ? `<h3>Voir aussi</h3><div class="chips">${t.voir.map(x => chip(x)).join('')}</div>` : ''}
+     ${t.confondre.length ? `<h3>Ne pas confondre avec</h3><div class="chips">${t.confondre.map(x => chip(x, 1)).join('')}</div>` : ''}
+     ${back.length ? `<h3>Cité dans</h3><div class="chips">${back.map(x => chip(x)).join('')}</div>` : ''}
+     <h3>Questions liées</h3>
+     <ul class="qlinks">${auth.map(z => `<li><a href="#quiz-${esc(z.id)}">${esc(z.titre)} · ${z.questions.length} questions</a></li>`).join('')}
+      <li><a href="#test-${esc(t.id)}">${nGen} questions automatiques sur ce terme</a></li></ul>
+    </aside>
+   </div>
+   <nav class="pn">${prev ? `<a href="#${esc(prev.id)}"><small>← Précédent</small>${esc(name(prev))}</a>` : '<span></span>'}${next ? `<a href="#${esc(next.id)}" style="text-align:right"><small>Suivant →</small>${esc(name(next))}</a>` : ''}</nav>`;
+  $('#cp-link').onclick = () => copy(location.href, 'Lien copié', '#cp-ok');
+  $('#cp-md').onclick = () => copy(`**${t.fr}** (EN : ${t.en} · DE : ${t.de})\n\n${t.defs.fr}\n` + ['en', 'de'].filter(l => t.defs[l]).map(l => `\n## ${l.toUpperCase()}\n\n${t.defs[l]}\n`).join(''), 'Markdown copié', '#cp-ok');
+  $('#v-fiche').querySelectorAll('button.chip').forEach(b => b.onclick = () => { setCat(b.dataset.c); go(''); });
+}
+function copy(s, m, where) {
+  const ok = msg => { const o = $(where); if (!o) return; o.textContent = msg; setTimeout(() => { if ($(where)) $(where).textContent = ''; }, 2000); };
+  try { navigator.clipboard.writeText(s).then(() => ok(m), () => ok('Copie refusée : sélectionnez le texte à la main')); } catch (e) { ok('Copie indisponible'); }
+}
+
+/* ---------- liste des quiz ---------- */
+function quizDefs() {
+  const list = QZ.map(z => ({ id: z.id, title: z.titre, cat: z.matiere, n: z.questions.length, auto: false, desc: 'Quiz rédigé par les enseignants' }));
+  for (const [k, v] of [['', 'Toutes les matières']].concat(Object.entries(C)))
+    list.push({ id: 'glossaire' + (k ? '-' + k : ''), title: 'Vocabulaire · ' + v, cat: k, n: 10, auto: true, desc: `10 questions tirées au hasard parmi ${GEN.filter(g => !k || g.cats.includes(k)).length}` });
+  return list;
+}
+function bestHtml(id) { const b = store(bestKey(id)); return b ? `<span class="best">Meilleur score : ${esc(b)}</span>` : ''; }
+function drawQuizHome() {
+  const L = quizDefs().filter(z => !cat || !z.cat || z.cat === cat);
+  const card = z => `<a class="qcard" href="#quiz-${z.id}" style="--c:var(--${z.cat || 'ink'})"><span class="draft${z.auto ? ' auto' : ''}" style="align-self:flex-start${z.auto ? '' : ';color:var(--ink)'}">${z.auto ? '● Automatique' : '● Rédigé'}</span><b>${esc(z.title)}</b><span class="soon">${esc(z.desc)}</span>${bestHtml(z.id)}</a>`;
+  $('#v-quiz').innerHTML = `<h2>Quiz</h2><p class="lead">Testez-vous en mode révision (corrigé après chaque question) ou en mode test (corrigé à la fin). Les quiz de vocabulaire suivent la langue choisie en haut (FR, EN, DE). Vos meilleurs scores restent dans ce navigateur, nulle part ailleurs.</p>
+   <h3 class="sec">Quiz rédigés</h3><div class="grid">${L.filter(z => !z.auto).map(card).join('') || '<p class="soon">Aucun quiz rédigé dans cette matière pour l\'instant.</p>'}</div>
+   <h3 class="sec">Vocabulaire, généré depuis le glossaire</h3><div class="grid">${L.filter(z => z.auto).map(card).join('')}</div>`;
+}
+
+/* ---------- déroulement d'un quiz ---------- */
+let run = null;
+function buildRun(key) {
+  const z = QZ.find(x => 'quiz-' + x.id === key);
+  if (z) return { key, title: z.titre, cat: z.matiere, qs: AUTH.filter(x => x.quiz === z.id) };
+  if (key.startsWith('quiz-glossaire')) {
+    const c = key.slice(15);
+    if (c && !C[c]) return null;
+    const terms = shuffle(T.filter(t => !c || t.categories.includes(c))).slice(0, 10);
+    return { key, title: 'Vocabulaire · ' + (C[c] || 'Toutes les matières'), cat: c, qs: terms.map(t => { const g = GEN.filter(x => x.term === t.id); return g[Math.floor(Math.random() * g.length)]; }) };
+  }
+  if (key.startsWith('test-')) {
+    const t = BY[key.slice(5)]; if (!t) return null;
+    return { key, title: 'Me tester sur « ' + t.fr + ' »', cat: t.categories[0], term: t.id, qs: GEN.filter(x => x.term === t.id).concat(AUTH.filter(x => x.terms.includes(t.id))) };
+  }
+  return null;
+}
+function startScreen(r) {
+  const m = store('mode') || 'revision';
+  $('#v-run').innerHTML = `<a class="back" href="${r.term ? '#' + esc(r.term) : '#quiz'}">← ${r.term ? 'Retour à la fiche' : 'Tous les quiz'}</a>
+   <h2 class="qtext" style="margin-top:12px;font-size:clamp(28px,4vw,40px);font-weight:800">${esc(r.title)}</h2>
+   <p class="lead">${r.qs.length} questions${r.qs.some(x => x.auto) ? ', dont des questions automatiques générées depuis le glossaire' : ''}.</p>
+   <div class="modes">
+    <label><input type="radio" name="mode" value="revision" ${m === 'revision' ? 'checked' : ''}><span><b>Révision</b><small>Le corrigé et l'explication après chaque question.</small></span></label>
+    <label><input type="radio" name="mode" value="test" ${m === 'test' ? 'checked' : ''}><span><b>Test</b><small>On répond à tout, le corrigé vient à la fin.</small></span></label>
+   </div>
+   <button class="btn main" id="go">Commencer</button>`;
+  $('#go').onclick = () => { r.mode = document.querySelector('input[name=mode]:checked').value; store('mode', r.mode); r.i = 0; r.answers = []; drawQ(); };
+}
+function renderOpts(x, order) {
+  return order.map(k => { const o = x.options[k];
+    const label = o.termId ? esc(name(BY[o.termId])) : o.defOf ? masked(firstSentence(dl(BY[o.defOf])), BY[o.defOf]) : md(o.text ?? o.texte);
+    return `<button class="opt${x.type === 'qcm-multiple' ? ' multi' : ''}${o.defOf ? ' serif' : ''}" data-k="${k}" aria-pressed="false"><span class="box"></span><span>${label}</span></button>`; }).join('');
+}
+function drawQ() {
+  const r = run, x = r.qs[r.i];
+  const order = x.auto ? shuffle(x.options.map((_, k) => k)) : x.options.map((_, k) => k);
+  r.order = order; r.sel = new Set(); r.done = false;
+  $('#v-run').style.setProperty('--c', `var(--${x.cats[0] || r.cat || 'ink'})`);
+  $('#v-run').innerHTML = `<div class="qmeta"><span>${esc(r.title)}</span><span>Question ${r.i + 1} sur ${r.qs.length}${x.auto ? ' · automatique' : ''}</span></div>
+   <div class="bar"><i style="width:${r.i / r.qs.length * 100}%"></i></div>
+   <p class="qtext">${md(x.question)}</p>
+   ${x.defFor ? `<p class="qdef">${masked(dl(BY[x.defFor]), BY[x.defFor])}</p>` : ''}
+   ${x.type === 'qcm-multiple' ? '<p class="soon">Plusieurs réponses possibles.</p>' : ''}
+   <div class="opts">${renderOpts(x, order)}</div>
+   <div id="fbx"></div>
+   <div class="acts"><button class="btn main" id="val" disabled>Valider</button><a class="btn" href="#quiz">Quitter</a></div>`;
+  const multi = x.type === 'qcm-multiple';
+  $('#v-run').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (r.done) return;
+    const k = +b.dataset.k;
+    if (multi) { r.sel.has(k) ? r.sel.delete(k) : r.sel.add(k); } else { r.sel = new Set([k]); }
+    $('#v-run').querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', r.sel.has(+o.dataset.k)));
+    $('#val').disabled = !r.sel.size;
+  });
+  $('#val').onclick = () => r.done ? next() : validate();
+}
+function isRight(x, sel) { return x.options.every((o, k) => o.correct === sel.has(k)); }
+function validate() {
+  const r = run, x = r.qs[r.i], ok = isRight(x, r.sel);
+  r.answers.push({ x, sel: new Set(r.sel), ok });
+  if (r.mode === 'test') return next();
+  r.done = true;
+  $('#v-run').querySelectorAll('.opt').forEach(b => { const o = x.options[+b.dataset.k]; b.disabled = true; if (o.correct) b.classList.add('good'); else if (r.sel.has(+b.dataset.k)) b.classList.add('bad'); });
+  $('#fbx').innerHTML = `<div class="fb" style="--c:var(${ok ? '--ok' : '--ko'})"><b>${ok ? 'Juste.' : 'Pas tout à fait.'}</b>${md(explain(x))}<div class="chips">${x.terms.map(id => chip(id)).join('')}</div></div>`;
+  $('#val').textContent = r.i + 1 < r.qs.length ? 'Question suivante' : 'Voir le résultat';
+  $('#val').focus();
+}
+function next() { run.i++; run.i < run.qs.length ? drawQ() : results(); }
+function results() {
+  const r = run, good = r.answers.filter(a => a.ok).length, total = r.answers.length, score = `${good} / ${total}`;
+  const prev = store(bestKey(r.key.replace(/^quiz-/, '')));
+  if (!r.retry && (!prev || good / total > +prev.split(' / ')[0] / +prev.split(' / ')[1])) store(bestKey(r.key.replace(/^quiz-/, '')), score);
+  const wrong = r.answers.filter(a => !a.ok);
+  const ansText = (x, set) => [...set].map(k => optText(x.options[k])).join(' ; ') || '—';
+  const right = x => x.options.map((o, k) => o.correct ? k : -1).filter(k => k >= 0);
+  $('#v-run').innerHTML = `<div class="qmeta"><span>${esc(r.title)}</span><span>Terminé · mode ${r.mode === 'test' ? 'test' : 'révision'}</span></div><div class="bar"><i style="width:100%"></i></div>
+   <p class="score">${score}</p><p class="lead">${good === total ? 'Sans faute.' : wrong.length === 1 ? 'Une seule erreur, à revoir ci-dessous.' : wrong.length + ' erreurs, à revoir ci-dessous.'}</p>
+   <div class="acts" style="margin-top:0">${wrong.length ? '<button class="btn main" id="redo">Refaire seulement les erreurs</button>' : ''}<button class="btn" id="again">Recommencer</button><a class="btn" href="#quiz">Tous les quiz</a></div>
+   ${wrong.length ? `<ul class="review">${wrong.map(a => `<li><b>${a.x.gen === 'def' ? 'Définition de « ' + esc(BY[a.x.term].fr) + ' »' : md(a.x.question)}</b>
+     <div class="ans">Votre réponse : ${md(ansText(a.x, a.sel))}<br>Bonne réponse : ${md(ansText(a.x, new Set(right(a.x))))}</div>
+     <p style="margin:8px 0 0">${md(explain(a.x))}</p><div class="chips" style="margin-top:8px">${a.x.terms.map(id => chip(id)).join('')}</div></li>`).join('')}</ul>` : ''}`;
+  const redo = $('#redo'); if (redo) redo.onclick = () => { run = { ...r, qs: wrong.map(a => a.x), i: 0, answers: [], retry: true }; drawQ(); };
+  $('#again').onclick = () => { const n = buildRun(r.key); if (n) { run = n; startScreen(n); } };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- composer ---------- */
+let src = 'tout'; const picked = new Set();
+function allQs() { return AUTH.concat(GEN); }
+function drawComposer() {
+  const rows = allQs().filter(x => (src === 'tout' || (src === 'auth') === !x.auto) && (!cat || x.cats.includes(cat)) &&
+    (!q || norm(qPlain(x) + ' ' + x.options.map(optText).join(' ') + ' ' + x.terms.map(id => BY[id]?.fr || '').join(' ')).includes(q)));
+  const shown = rows.slice(0, 200);
+  $('#v-composer').innerHTML = `<h2>Composer</h2><p class="lead">Cochez des questions puis copiez-les dans le format voulu : GIFT pour Moodle (Banque de questions › Importer), tableau pour le modèle d'import Kahoot, ou Markdown au format cours-web.</p>
+   <div class="ctl"><div class="seg" role="group" aria-label="Source">${[['tout','Toutes'],['auth','Rédigées'],['auto','Automatiques']].map(([k, v]) => `<button data-s="${k}" aria-pressed="${src === k}">${v}</button>`).join('')}</div>
+    <span class="soon">${rows.length} questions${rows.length > shown.length ? ', 200 premières affichées : affinez avec la recherche ou les onglets' : ''}</span></div>
+   <div class="sticky"><span class="n">${picked.size} sélectionnée${picked.size > 1 ? 's' : ''}</span>
+    <button class="btn" id="all">Tout cocher</button><button class="btn" id="none" ${picked.size ? '' : 'disabled'}>Vider</button>
+    <button class="btn main" data-f="gift" ${picked.size ? '' : 'disabled'}>GIFT</button><button class="btn main" data-f="kahoot" ${picked.size ? '' : 'disabled'}>Kahoot</button><button class="btn main" data-f="md" ${picked.size ? '' : 'disabled'}>Markdown</button></div>
+   <div id="export"></div>
+   <div>${shown.map(x => `<label class="qrow"><input type="checkbox" data-id="${esc(x.id)}" ${picked.has(x.id) ? 'checked' : ''}><span><span class="src">${x.auto ? 'Automatique · ' + esc(BY[x.term].fr) : 'Rédigée · ' + esc(x.quizTitle)}</span><br>${md(qPlain(x))}<br><span class="good">✓ ${md(x.options.filter(o => o.correct).map(optText).join(' ; '))}</span></span></label>`).join('')}</div>`;
+  $('#v-composer').querySelectorAll('.seg button').forEach(b => b.onclick = () => { src = b.dataset.s; drawComposer(); });
+  $('#v-composer').querySelectorAll('.qrow input').forEach(c => c.onchange = () => { c.checked ? picked.add(c.dataset.id) : picked.delete(c.dataset.id); const y = scrollY; drawComposer(); scrollTo(0, y); });
+  $('#all').onclick = () => { shown.forEach(x => picked.add(x.id)); drawComposer(); };
+  $('#none').onclick = () => { picked.clear(); drawComposer(); };
+  $('#v-composer').querySelectorAll('[data-f]').forEach(b => b.onclick = () => showExport(b.dataset.f));
+}
+const QBY = () => Object.fromEntries(allQs().map(x => [x.id, x]));
+const giftEsc = s => String(s).replace(/([~=#{}:])/g, '\\$1');
+function exportText(f) {
+  const by = QBY(), qs = [...picked].map(id => by[id]).filter(Boolean);
+  if (f === 'gift') return qs.map(x => {
+    const fb = explain(x) ? '####' + giftEsc(explain(x)) : '', head = `::${x.id}::[markdown]${giftEsc(qPlain(x))}`;
+    if (x.type === 'vrai-faux') return `${head} {${x.options[0].correct ? 'TRUE' : 'FALSE'}${fb}}`;
+    const n = x.options.filter(o => o.correct).length;
+    return `${head} {\n${x.options.map(o => '  ' + (n === 1 ? (o.correct ? '=' : '~') : (o.correct ? `~%${Math.floor(100 / n)}%` : '~%-100%')) + giftEsc(optText(o))).join('\n')}\n  ${fb}\n}`;
+  }).join('\n\n') + '\n';
+  if (f === 'kahoot') return ['Question\tAnswer 1\tAnswer 2\tAnswer 3\tAnswer 4\tTime limit (sec)\tCorrect answer(s)'].concat(qs.map(x => {
+    const o = x.options.slice(0, 4), cut = (s, n) => String(s).replace(/`/g, '').replace(/\s+/g, ' ').slice(0, n);
+    return [cut(qPlain(x), 120), ...o.map(v => cut(optText(v), 75)), ...Array(4 - o.length).fill(''), x.gen === 'term' || x.gen === 'def' ? 60 : 20, o.map((v, k) => v.correct ? k + 1 : 0).filter(Boolean).join(',')].join('\t');
+  })).join('\n') + '\n';
+  return qs.map((x, i) => `**${i + 1}. ${qPlain(x)}**\n\n${x.options.map(o => `- [${o.correct ? 'x' : ' '}] ${optText(o)}`).join('\n')}\n\n<details>\n  <summary>Voir la réponse</summary>\n  <p>${esc(explain(x)).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>\n</details>`).join('\n\n---\n\n') + '\n';
+}
+function showExport(f) {
+  const label = { gift: 'GIFT (Moodle)', kahoot: 'Kahoot : coller dans la première feuille du modèle d\'import, à partir de la ligne des questions', md: 'Markdown (format cours-web)' }[f];
+  $('#export').innerHTML = `<div style="padding:14px 0"><b>${esc(label)}</b> <span id="ex-ok" class="soon" role="status"></span><textarea class="out" readonly id="ex"></textarea><div class="acts" style="margin-top:8px"><button class="btn main" id="ex-cp">Copier</button></div></div>`;
+  $('#ex').value = exportText(f);
+  $('#ex-cp').onclick = () => copy($('#ex').value, 'Copié', '#ex-ok');
+  $('#ex').focus(); $('#ex').select();
+}
+
+/* ---------- routage ---------- */
+let view = 'defs';
+function show(v) {
+  view = v;
+  for (const id of ['defs', 'fiche', 'quiz', 'run', 'composer']) $('#v-' + id).classList.toggle('on', id === v);
+  const nav = v === 'run' ? 'quiz' : v === 'fiche' ? 'defs' : v;
+  document.querySelectorAll('.views a').forEach(a => a.dataset.v === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#searchbar').style.display = v === 'run' ? 'none' : ''; $('#q').style.display = v === 'quiz' ? 'none' : '';
+  $('#tabs').style.display = v === 'run' ? 'none' : '';
+  $('#q').placeholder = v === 'composer' ? 'Chercher une question, une réponse ou un terme…' : 'Chercher un terme, en français, anglais ou allemand…';
+}
+function go(h) { if (h) location.hash = h; else if (location.hash) { history.pushState('', '', location.pathname + location.search); route(); } }
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (BY[id]) { show('fiche'); drawFiche(BY[id]); document.title = name(BY[id]) + ' · Glossaire IMD'; scrollTo(0, 0); return; }
+  if (id === 'quiz') { show('quiz'); drawQuizHome(); document.title = 'Quiz · Glossaire IMD'; return; }
+  if (id === 'composer') { show('composer'); drawComposer(); document.title = 'Composer · Glossaire IMD'; return; }
+  if (id.startsWith('quiz-') || id.startsWith('test-')) { const r = buildRun(id); if (r && r.qs.length) { run = r; show('run'); startScreen(r); document.title = r.title + ' · Glossaire IMD'; scrollTo(0, 0); return; } }
+  show('defs'); document.title = 'Glossaire IMD';
+  if (id.startsWith('l-')) document.getElementById(id)?.scrollIntoView();
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+{ const n = T.filter(t => t.statut !== 'valide').length; $('#drafts').textContent = n ? `● ${n} définition${n > 1 ? 's' : ''} à relire sur ${T.length}` : `● ${T.length} définitions validées`; if (!n) $('#drafts').style.color = 'var(--ok)'; }
+drawTabs(); drawList(); route();
+}
+</script>
+</body>
+</html>
