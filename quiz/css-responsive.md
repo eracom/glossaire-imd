@@ -6,9 +6,7 @@ termes: [responsive, breakpoint, mobile-first, viewport, flexbox, css]
 niveau: 1
 source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
-# À vérifier : Q2, « si l'écran est plus étroit que 50rem, les marges seront de zéro » comptée vraie
-# (margin: auto vaut zéro quand il ne reste pas d'espace libre).
-# Q4 : évaluation « Développement d'interfaces 2 » du 28 avril 2026, sans corrigé (réponses déduites).
+# Q3 : évaluation « Développement d'interfaces 2 » du 28 avril 2026, sans corrigé (réponses déduites).
 ---
 
 **1. Quelles affirmations sur les media queries sont correctes ?**
@@ -26,7 +24,7 @@ source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 ---
 
 
-**3. Dans quels cas ce code est-il appliqué : `@media (max-width: 768px) { div { flex-direction: column; } }` ?**
+**2. Dans quels cas ce code est-il appliqué : `@media (max-width: 768px) { div { flex-direction: column; } }` ?**
 <!-- plusieurs réponses -->
 
 - [ ] Dans tous les navigateurs qui comprennent Flexbox.
@@ -42,7 +40,7 @@ source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 
 ---
 
-**4. Que peuvent détecter les media queries ?**
+**3. Que peuvent détecter les media queries ?**
 
 - [x] La largeur de la fenêtre.
 - [x] L'orientation verticale ou horizontale de l'écran.

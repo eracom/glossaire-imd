@@ -7,6 +7,7 @@ niveau: 1
 source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 # Le test d'origine n'a pas de corrigé : toutes les bonnes réponses sont déduites (à relire).
 # Q3 (réponse à écrire) est transformée en QCM.
+# Q7 ajoutée par Manuel le 2026-12-08, bonne réponse donnée par lui.
 # À vérifier : Q6, « display:flex obligatoire sur le conteneur » comptée vraie.
 ---
 
@@ -90,4 +91,18 @@ source: "Test écrit « Développement d'interfaces 2 », 7 juin 2024"
 <details>
   <summary>Voir la réponse</summary>
   <p>On déclare <code>display: flex</code> sur le conteneur et cela agit sur ses enfants directs. On peut l'utiliser autant de fois qu'on veut (une barre de navigation, une rangée de cartes…), et <code>order</code> change l'ordre d'affichage sans toucher au HTML.</p>
+</details>
+
+---
+
+**7. Lequel de ces modules CSS est important pour la mise en page ?**
+
+- [x] CSS Flexbox
+- [ ] CSS Transitions
+- [ ] CSS Variables
+- [ ] CSS Animations
+
+<details>
+  <summary>Voir la réponse</summary>
+  <p>Flexbox sert à disposer des éléments sur une ligne ou une colonne, comme Grid Layout sur deux axes. Les transitions et les animations gèrent le mouvement, et les variables (propriétés personnalisées) stockent des valeurs réutilisables, comme une couleur.</p>
 </details>
