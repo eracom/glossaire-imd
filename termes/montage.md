@@ -4,7 +4,7 @@ fr: "Montage"
 en: "Editing"
 de: "Schnitt"
 categories: [av]
-voir-aussi: [rush, derusher, post-production]
+voir-aussi: [rush, post-production]
 ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
