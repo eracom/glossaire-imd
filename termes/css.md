@@ -12,7 +12,7 @@ sources:
   - source: fondamentaux-design-interactif
     citation-fr: "Langage de mise en page avancé pour un site web. Il décrit comment le site est affiché, depuis la définition des marges et la couleur du texte jusqu'aux polices de caractères et à la mise en forme générale."
   - source: portfolio-munn
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---

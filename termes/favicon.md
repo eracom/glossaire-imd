@@ -8,7 +8,7 @@ voir-aussi: [svg]
 ne-pas-confondre: []
 sources:
   - source: qualite-web
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---

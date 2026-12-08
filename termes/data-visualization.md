@@ -6,7 +6,7 @@ de: "Datenvisualisierung"
 categories: [graph, web]
 voir-aussi: [color-theory]
 ne-pas-confondre: []
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---

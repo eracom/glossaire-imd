@@ -6,7 +6,7 @@ de: "Domainname"
 categories: [web]
 voir-aussi: []
 ne-pas-confondre: [url, hosting]
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---

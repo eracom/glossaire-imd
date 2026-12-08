@@ -1,6 +1,6 @@
 ---
 id: framework
-fr: "Framework (cadriciel)"
+fr: "Framework"
 en: "Framework"
 de: "Framework"
 categories: [web]
@@ -8,7 +8,7 @@ voir-aussi: [css, grid-system, cms]
 ne-pas-confondre: []
 sources:
   - source: portfolio-munn
-statut: brouillon
+statut: valide
 statut-en: brouillon
 statut-de: brouillon
 ---
