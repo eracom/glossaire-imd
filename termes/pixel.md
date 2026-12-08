@@ -9,6 +9,8 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: back-office-glossaire
 ---
 Plus petit élément d'une image numérique ou d'un écran (de l'anglais picture element), un point de couleur. Une image matricielle est une grille de pixels ; sa définition s'exprime en pixels (par exemple 1920×1080). En CSS, le px est une unité de mesure qui ne correspond pas toujours à un pixel physique de l'écran.
 

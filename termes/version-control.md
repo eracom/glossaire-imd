@@ -9,6 +9,9 @@ ne-pas-confondre: []
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: back-office-glossaire   # à vérifier : l’entrée porte sur GitHub, pas sur le contrôle de version en général
+    entree: "GitHub"
 ---
 Système qui enregistre l'historique de toutes les modifications d'un projet, permet de revenir en arrière, de travailler à plusieurs sans s'écraser et de tester des variantes dans des branches. Git est l'outil de référence ; GitHub et GitLab hébergent les projets en ligne.
 

@@ -11,6 +11,7 @@ sources:
     citation-fr: "Élément logiciel ou outil qui permet aux logiciels de se «parler». Ainsi, une API Google permet à un programmeur de connecter son site web aux données de Google et d'afficher le contenu Google sur sa page."
   - source: fundamentals-interactive-design
     citation-en: "A software component or tool that allows software to ‘talk’ to each other. So a Google API allows a programmer to connect their website to Google's data and to pull that content from Google onto their page."
+  - source: back-office-glossaire
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

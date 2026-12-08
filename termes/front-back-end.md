@@ -8,6 +8,8 @@ voir-aussi: [html, css, api, cms]
 ne-pas-confondre: []
 sources:
   - source: fundamentals-interactive-design
+  - source: back-office-glossaire
+    entree: "Back End"
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

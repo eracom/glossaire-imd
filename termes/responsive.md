@@ -9,6 +9,8 @@ ne-pas-confondre: []
 sources:
   - source: qualite-web
   - source: fundamentals-interactive-design
+  - source: back-office-glossaire   # à vérifier : voir aussi l’entrée « Mise en pages liquide »
+    entree: "Design adaptatif"
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

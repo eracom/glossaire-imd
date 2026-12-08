@@ -13,6 +13,8 @@ sources:
     citation-fr: "Discipline de design qui s'attache plutôt à la création et la gestion de l'expérience de l'utilisateur confronté à des produits ou des services qu'à leur apparence."
   - source: fondamentaux-design-interactif
     citation-fr: "Se concentre sur l'expérience utilisateur en fonction de la pertinence culturelle, la facilité d'utilisation, l'efficacité et la valeur du design pour l'utilisateur."
+  - source: back-office-glossaire
+    entree: "UX"
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

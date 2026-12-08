@@ -11,6 +11,7 @@ sources:
     citation-en: "Combining elements into one image or video."
   - source: vallet-grammaire-cinema
     citation-fr: "Étape d'assemblage de divers éléments visuels provenant de sources variées afin de fabriquer un plan homogène."
+  - source: back-office-glossaire
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon

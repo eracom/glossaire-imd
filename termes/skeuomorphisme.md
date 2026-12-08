@@ -9,6 +9,8 @@ ne-pas-confondre: [flat-design]
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
+sources:
+  - source: back-office-glossaire
 ---
 Style qui imite l'apparence d'objets réels : textures de cuir ou de bois, reliefs, ombres, boutons qui ressemblent à de vrais boutons. Très présent dans les premières versions d'iOS, il aidait à comprendre les interfaces par analogie, avant d'être largement remplacé par le flat design.
 

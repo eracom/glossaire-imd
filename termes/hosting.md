@@ -9,6 +9,8 @@ ne-pas-confondre: [domain-name]
 sources:
   - source: portfolio-munn
     citation-fr: "Hébergement: En informatique, service par lequel on dispose d'un espace de stockage sur un ordinateur distant équipé des logiciels applicatifs permettant de livrer des contenus à des visiteurs sous forme de pages web."
+  - source: back-office-glossaire   # à vérifier : correspondance approximative
+    entree: "Serveur Web"
 statut: brouillon
 statut-en: brouillon
 statut-de: brouillon
