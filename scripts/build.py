@@ -2,7 +2,7 @@
 """Construit le site Glossaire IMD.
 
 Lit termes/*.md (une fiche par terme, sections ## EN / ## DE facultatives), sources.yml (ouvrages cités dans les fiches),
-quiz/*.md (format cours-web avec [x]) et consignes.yml (cartes consignes du mode Défi),
+quiz/*.md (une question par titre « ## », réponses « - [x] » / « - [ ] », explication « > ») et consignes.yml (cartes consignes du mode Défi),
 vérifie les données, puis écrit dans dist/ :
   - index.html          le site complet (données intégrées, fonctionne aussi en file://)
   - glossaire.json      toutes les fiches
@@ -12,7 +12,7 @@ vérifie les données, puis écrit dans dist/ :
 Usage : python3 scripts/build.py          construit
         python3 scripts/build.py --check  vérifie seulement (échoue en cas d'erreur)
 """
-import html, json, pathlib, re, sys
+import json, pathlib, re, sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -102,9 +102,6 @@ def load_terms(cats, srcs):
         t['voir'] = [x for x in t['voir'] if x not in t['confondre']]
     return terms
 
-def strip_html(s):
-    return html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</?code>', '`', s))).strip()
-
 def load_quiz(path, ids, cats):
     fm, body = front_matter(path)
     if not fm: return None
@@ -115,20 +112,28 @@ def load_quiz(path, ids, cats):
     for x in fm['termes']:
         if x not in ids: warnings.append(f'quiz/{path.name} : terme « {x} » inconnu (ignoré)')
     fm['termes'] = [x for x in fm['termes'] if x in ids]
-    qs = []
-    for block in re.split(r'\n-{3,}\n', body):
-        m = re.search(r'\*\*(?:\d+\.\s*)?(.+?)\*\*', block)
-        if not m: continue
-        opts = [(x == 'x', o.strip()) for x, o in re.findall(r'^- \[( |x|X)\] (.+)$', block, re.M)]
-        d = re.search(r'<details>.*?</summary>(.*?)</details>', block, re.S)
+    qs, cur = [], None
+    for n, line in enumerate(body.split('\n'), 1):
+        s = line.strip()
+        if s.startswith('## '):
+            cur = dict(question=re.sub(r'^\d+\.\s*', '', s[3:]).strip(), opts=[], expl=[], multi=False)
+            qs.append(cur)
+        elif not s or re.fullmatch(r'-{3,}', s): continue
+        elif cur is None: errors.append(f'quiz/{path.name} : texte avant la première question (« ## ») : « {s[:60]} »')
+        elif m := re.match(r'^[-*] \[( |x|X)\]\s+(.+)$', s): cur['opts'].append((m.group(1) != ' ', m.group(2).strip()))
+        elif s.startswith('>'): cur['expl'].append(s[1:].strip())
+        elif re.fullmatch(r'\(plusieurs réponses\)', s, re.I): cur['multi'] = True
+        else: errors.append(f'quiz/{path.name} : question {len(qs)}, ligne non reconnue : « {s[:60]} » (attendu : « - [x] », « - [ ] » ou « > explication »)')
+    if body.strip() and not qs: errors.append(f'quiz/{path.name} : aucune question (chaque question commence par « ## »)')
+    for i, c in enumerate(qs, 1):
+        opts = c['opts']
         labels = [o.rstrip('.').lower() for _, o in opts]
-        n_ok = sum(c for c, _ in opts)
-        multi = n_ok > 1 or re.search(r'<!--\s*plusieurs réponses\s*-->', block, re.I)  # cases à cocher même avec une seule bonne réponse
+        n_ok = sum(x for x, _ in opts)
+        multi = n_ok > 1 or c['multi']  # cases à cocher même avec une seule bonne réponse
         typ = 'ouverte' if not opts else 'vrai-faux' if labels == ['vrai', 'faux'] else 'qcm-multiple' if multi else 'qcm'
-        q = dict(id=f"{fm['id']}-{len(qs) + 1}", type=typ, question=m.group(1).strip(),
-                 options=[dict(texte=o, correct=c) for c, o in opts], explication=strip_html(d.group(1)) if d else '')
-        if opts and n_ok == 0: errors.append(f'quiz/{path.name} : question {len(qs) + 1} sans bonne réponse cochée [x]')
-        qs.append(q)
+        if opts and n_ok == 0: errors.append(f'quiz/{path.name} : question {i} sans bonne réponse cochée [x]')
+        qs[i - 1] = dict(id=f"{fm['id']}-{i}", type=typ, question=c['question'],
+                         options=[dict(texte=o, correct=x) for x, o in opts], explication=' '.join(x for x in c['expl'] if x))
     fm['questions'] = [q for q in qs if q['type'] != 'ouverte']  # le site ne gère pas encore les questions ouvertes
     return fm
 

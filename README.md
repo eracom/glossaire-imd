@@ -18,7 +18,7 @@ open dist/index.html              # le site marche aussi ouvert comme fichier
 | Dossier | Contenu |
 |---|---|
 | `termes/` | une fiche Markdown par terme (source à éditer) |
-| `quiz/` | les quiz rédigés, au format cours-web (bonne réponse cochée `[x]`) |
+| `quiz/` | les quiz rédigés, en Markdown (une question par titre `##`, bonne réponse cochée `[x]`) |
 | `categories.yml` | les matières |
 | `sources.yml` | les ouvrages et sites cités dans les fiches |
 | `consignes.yml` | les cartes « consignes » du mode Défi |
@@ -91,22 +91,23 @@ matiere: web
 termes: [css-grid, flexbox, css]
 ---
 
-**1. Quelle propriété permet de déclarer des colonnes avec CSS Grid ?**
+## Quelle propriété permet de déclarer des colonnes avec CSS Grid ?
 
 - [ ] `columns`
 - [x] `grid-template-columns`
 
-<details>
-  <summary>Voir la réponse</summary>
-  <p>Explication…</p>
-</details>
+> Explication affichée après la réponse (facultative).
 
----
+## Le format WebP gère la transparence.
+
+- [x] Vrai
+- [ ] Faux
 ```
 
 - `matiere` : une clé de `categories.yml` (`com`, `graph`, `uiux`, `web`, `av`).
 - `termes` : les `id` des fiches concernées ; le quiz apparaît alors dans « Questions liées » sur ces fiches.
-- Deux options « Vrai. » / « Faux. » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Pour garder des cases à cocher quand une seule réponse est juste (sans trahir qu'il n'y en a qu'une), ajouter la ligne `<!-- plusieurs réponses -->` sous la question. Chaque question doit avoir au moins une bonne réponse cochée.
+- Chaque question commence par `## ` (le site numérote tout seul) ; les réponses sont des cases `- [x]` (juste) ou `- [ ]` (fausse) ; l'explication, facultative, est une ligne qui commence par `>`. Pas de séparateur `---` ni de HTML.
+- Deux options « Vrai » / « Faux » font une question vrai/faux ; plusieurs `[x]` une question à réponses multiples. Pour garder des cases à cocher quand une seule réponse est juste (sans trahir qu'il n'y en a qu'une), ajouter la ligne `(plusieurs réponses)` sous la question. Chaque question doit avoir au moins une bonne réponse cochée.
 
 ## Modifier les consignes du mode Défi
 

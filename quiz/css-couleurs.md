@@ -12,56 +12,38 @@ source: "Test formatif « Développement d'interfaces 2 », 31 mars 2026"
 # À vérifier : Q4, « Tomato » compté comme proche du rouge.
 ---
 
-**1. Quelles valeurs de couleur peut-on utiliser en CSS ?**
+## Quelles valeurs de couleur peut-on utiliser en CSS ?
 
 - [x] Un code hexadécimal avec transparence : `#34ff6e70`
 - [ ] Une couleur Pantone : `pantone(15-2718)`
 - [x] L'un des mots-clés définis, de `aliceblue` à `yellowgreen`
 - [x] Teinte, saturation, luminosité : `hsl(281, 36%, 43%)`
 
-<details>
-  <summary>Voir la réponse</summary>
-  <p>Le CSS accepte les codes hexadécimaux (avec deux chiffres de plus pour la transparence), les noms de couleurs prédéfinis, et des fonctions comme <code>rgb()</code> et <code>hsl()</code>. Pantone est un nuancier d'impression : il n'existe pas de fonction <code>pantone()</code>.</p>
-</details>
+> Le CSS accepte les codes hexadécimaux (avec deux chiffres de plus pour la transparence), les noms de couleurs prédéfinis, et des fonctions comme `rgb()` et `hsl()`. Pantone est un nuancier d'impression : il n'existe pas de fonction `pantone()`.
 
----
-
-**2. Concernant l'affichage des couleurs sur un écran, quelles affirmations sont vraies ?**
+## Concernant l'affichage des couleurs sur un écran, quelles affirmations sont vraies ?
 
 - [x] Un écran RGB utilise la synthèse additive des couleurs, comme un prisme ou un arc-en-ciel.
 - [ ] Sur un écran actuel, chaque pixel parvient à afficher 8 × 8 × 8 couleurs.
 - [ ] Avec un sélecteur de couleur HSL, on peut afficher plus de couleurs qu'avec RGB.
 - [x] Au microscope, on voit sur un écran une mosaïque de sous-pixels rouges, verts et bleus.
 
-<details>
-  <summary>Voir la réponse</summary>
-  <p>L'écran additionne de la lumière rouge, verte et bleue : les trois ensemble donnent du blanc. Chaque canal a 256 niveaux (8 bits), soit 256 × 256 × 256 ≈ 16,7 millions de couleurs. HSL n'est qu'une autre façon de décrire les mêmes couleurs que RGB.</p>
-</details>
+> L'écran additionne de la lumière rouge, verte et bleue : les trois ensemble donnent du blanc. Chaque canal a 256 niveaux (8 bits), soit 256 × 256 × 256 ≈ 16,7 millions de couleurs. HSL n'est qu'une autre façon de décrire les mêmes couleurs que RGB.
 
----
-
-**3. Parmi ces couleurs, lesquelles présentent de la transparence ?**
+## Parmi ces couleurs, lesquelles présentent de la transparence ?
 
 - [x] `#00ff00aa`
 - [ ] `rgb(200, 100, 100)`
 - [x] `hsla(30, 50%, 50%, 0.5)`
 - [x] `rgba(0, 0, 0, 10%)`
 
-<details>
-  <summary>Voir la réponse</summary>
-  <p>La transparence (canal alpha) s'écrit avec les deux derniers chiffres d'un code hexadécimal à huit chiffres, ou avec une quatrième valeur dans <code>rgba()</code> et <code>hsla()</code>. <code>rgb(200, 100, 100)</code> n'a que trois valeurs : il est opaque.</p>
-</details>
+> La transparence (canal alpha) s'écrit avec les deux derniers chiffres d'un code hexadécimal à huit chiffres, ou avec une quatrième valeur dans `rgba()` et `hsla()`. `rgb(200, 100, 100)` n'a que trois valeurs : il est opaque.
 
----
-
-**4. Parmi ces couleurs, lesquelles sont rouges (ou très proches du rouge) ?**
+## Parmi ces couleurs, lesquelles sont rouges (ou très proches du rouge) ?
 
 - [ ] `#00ff00`
 - [x] `rgba(255, 0, 0, 1)`
 - [x] `tomato`
 - [ ] `hsl(0, 0%, 100%)`
 
-<details>
-  <summary>Voir la réponse</summary>
-  <p><code>rgba(255, 0, 0, 1)</code> est un rouge pur et opaque, et <code>tomato</code> un rouge orangé. <code>#00ff00</code> est un vert pur, et <code>hsl(0, 0%, 100%)</code> du blanc : la teinte 0 est rouge, mais sans saturation et à 100 % de luminosité.</p>
-</details>
+> `rgba(255, 0, 0, 1)` est un rouge pur et opaque, et `tomato` un rouge orangé. `#00ff00` est un vert pur, et `hsl(0, 0%, 100%)` du blanc : la teinte 0 est rouge, mais sans saturation et à 100 % de luminosité.
