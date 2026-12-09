@@ -11,6 +11,7 @@ Site publié : https://code.eracom-pedagogique.ch/glossaire-imd/ (dépôt : erac
 - Le site est servi dans un sous-dossier (`/glossaire-imd/`) : n'utiliser que des chemins relatifs, jamais de lien commençant par `/`.
 - Navigation par hash : `#<id-terme>` fiche, `#quiz`, `#quiz-<id>` (quiz rédigé), `#quiz-glossaire[-<matière>]` (généré), `#test-<id-terme>`, `#defi`, `#defi-<id-terme>`, `#composer`, `#sources` (ces ancres sont interdites comme id de terme).
 - Mode Défi (d'après Adragna, 2016) : tirage d'une carte concept (un terme) × une carte consigne de `consignes.yml`, sans corrigé automatique ; on retourne la carte pour voir la définition et on note « à revoir » (gardé dans `localStorage`). Une consigne à `concepts: 2` contient `{1}` et `{2}` ; le 2e concept vient d'abord de `ne-pas-confondre`/`voir-aussi`.
+- Exports : page Composer (questions → GIFT pour Moodle, Kahoot) ; lien « Télécharger pour Anki » de la liste des termes (fiches affichées → texte tabulé avec en-têtes `#separator:tab`, `#html:false`, `#tags column:3`).
 - Les questions « automatiques » sont générées dans le navigateur à partir des fiches dans la langue choisie (définition → terme, terme → définition, traduction : FR→EN, EN→FR, DE→FR), de façon déterministe (graine = id du terme). Les leurres viennent d'abord de `ne-pas-confondre`.
 
 ## Commandes

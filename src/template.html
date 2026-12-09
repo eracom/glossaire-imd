@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossaire IMD</title>
-<meta name="claude:search" content="Glossaire et quiz de la formation en interactive media design : communication, graphisme et typographie, UI/UX, web et code, photo, vidéo et audio. On cherche un terme et ouvre sa fiche, ou on se teste avec des quiz rédigés par les enseignants et des quiz générés depuis les définitions, avec score et corrigé. Un mode Composer permet de choisir des questions et de les copier pour Moodle (GIFT), Kahoot ou en Markdown. Mise en page de dictionnaire suisse à onglets de couleur.">
+<meta name="claude:search" content="Glossaire et quiz de la formation en interactive media design : communication, graphisme et typographie, UI/UX, web et code, photo, vidéo et audio. On cherche un terme et ouvre sa fiche, ou on se teste avec des quiz rédigés par les enseignants et des quiz générés depuis les définitions, avec score et corrigé. Un mode Composer permet de choisir des questions et de les copier pour Moodle (GIFT) ou Kahoot, et de télécharger les fiches pour Anki. Mise en page de dictionnaire suisse à onglets de couleur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,7 @@ h1 a{text-decoration:none}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px;padding:14px 0 0}
 .meta label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .meta input{width:18px;height:18px;accent-color:var(--ink)}
+.meta .linkbtn{color:inherit;font-family:inherit;min-height:32px}
 .list{columns:3 320px;column-gap:40px;padding:8px 0 64px}
 .letter{break-after:avoid;font-size:40px;font-weight:800;line-height:1;margin:28px 0 8px;padding-top:4px;border-top:2px solid var(--ink)}
 .item{break-inside:avoid;display:block;text-decoration:none;padding:9px 0 10px;border-bottom:1px solid var(--line)}
@@ -95,7 +96,7 @@ h1 a{text-decoration:none}
 </style>
 <main id="v-defs" class="view wrap">
  <nav class="az" id="az" aria-label="Index alphabétique"></nav>
- <div class="meta"><span id="count"></span><label><input type="checkbox" id="full"> Afficher les définitions complètes</label></div>
+ <div class="meta"><span><span id="count"></span> · <button class="linkbtn" id="anki" title="Fichier texte à importer dans Anki (Fichier › Importer) : une carte par terme affiché, recto le terme, verso la définition, dans la langue choisie">Télécharger pour Anki</button></span><label><input type="checkbox" id="full"> Afficher les définitions complètes</label></div>
  <div class="list" id="list"></div>
 </main>
 
@@ -380,10 +381,23 @@ function match(t) {
   if ([t.fr, t.en, t.de].some(v => norm(v).includes(q))) return 2;
   return Object.values(t.defs).some(d => norm(d).includes(q)) ? 1 : 0;
 }
+let shownTerms = [];
+/* export Anki : texte tabulé UTF-8 avec en-têtes reconnus par Anki (séparateur, HTML, colonne des étiquettes) */
+function ankiExport() {
+  const clean = s => String(s).replace(/[\t\r\n]+/g, ' ').trim();
+  const lines = ['#separator:tab', '#html:false', '#tags column:3']
+    .concat(shownTerms.map(t => [clean(name(t)), clean(dl(t)), ['glossaire-imd', ...t.categories].join(' ')].join('\t')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+  a.download = `glossaire-imd-${cat || 'tout'}-${lang}.txt`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('#anki').onclick = ankiExport;
 function drawList() {
   const hits = T.map(t => [t, match(t)]).filter(x => x[1]);
   hits.sort((a, b) => (q ? b[1] - a[1] : 0) || norm(name(a[0])).localeCompare(norm(name(b[0]))));
   const rows = hits.map(x => x[0]);
+  shownTerms = rows;
   $('#count').textContent = rows.length + (rows.length > 1 ? ' termes' : ' terme') + (cat ? ' · ' + C[cat] : '') + (q ? ' · recherche' : '');
   let html = '', cur = '';
   const letters = new Set();
@@ -419,7 +433,7 @@ function drawFiche(t) {
      <p class="def" lang="${fallback(t) ? 'fr' : lang}">${esc(dl(t))}</p>
      ${t.note ? `<p class="note"><b>À vérifier :</b> ${esc(t.note)}</p>` : ''}
      ${sourcesHtml(t)}
-     <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><a class="btn" href="#defi-${esc(t.id)}">Me défier</a><button class="btn" id="cp-link">Copier le lien</button><button class="btn" id="cp-md">Copier en Markdown</button><span id="cp-ok" class="soon" role="status"></span></div>
+     <div class="acts"><a class="btn main" href="#test-${esc(t.id)}">Me tester sur ce terme</a><a class="btn" href="#defi-${esc(t.id)}">Me défier</a><button class="btn" id="cp-link">Copier le lien</button><span id="cp-ok" class="soon" role="status"></span></div>
     </article>
     <aside class="side" style="--c:var(--${t.categories[0]})">
      <h3>Matières</h3><div class="chips">${t.categories.map(c => `<button class="chip" data-c="${c}"><i class="dot" style="--c:var(--${c})"></i>${esc(C[c])}</button>`).join('')}</div>
@@ -433,7 +447,6 @@ function drawFiche(t) {
    </div>
    <nav class="pn">${prev ? `<a href="#${esc(prev.id)}"><small>← Précédent</small>${esc(name(prev))}</a>` : '<span></span>'}${next ? `<a href="#${esc(next.id)}" style="text-align:right"><small>Suivant →</small>${esc(name(next))}</a>` : ''}</nav>`;
   $('#cp-link').onclick = () => copy(location.href, 'Lien copié', '#cp-ok');
-  $('#cp-md').onclick = () => copy(`**${t.fr}** (EN : ${t.en} · DE : ${t.de})\n\n${t.defs.fr}\n` + ['en', 'de'].filter(l => t.defs[l]).map(l => `\n## ${l.toUpperCase()}\n\n${t.defs[l]}\n`).join('') + (t.sources.length ? `\nSources : ${[...new Set(t.sources.map(r => r.source))].map(k => refText(S[k])).join(' ; ')}\n` : ''), 'Markdown copié', '#cp-ok');
   $('#v-fiche').querySelectorAll('button.chip').forEach(b => b.onclick = () => { setCat(b.dataset.c); go(''); });
 }
 function copy(s, m, where) {
@@ -561,12 +574,12 @@ function drawComposer() {
   const rows = allQs().filter(x => (src === 'tout' || (src === 'auth') === !x.auto) && (!cat || x.cats.includes(cat)) &&
     (!q || norm(qPlain(x) + ' ' + x.options.map(optText).join(' ') + ' ' + x.terms.map(id => BY[id]?.fr || '').join(' ')).includes(q)));
   const shown = rows.slice(0, 200);
-  $('#v-composer').innerHTML = `<h2>Composer</h2><p class="lead">Cochez des questions puis copiez-les dans le format voulu : GIFT pour Moodle (Banque de questions › Importer), tableau pour le modèle d'import Kahoot, ou Markdown au format cours-web.</p>
+  $('#v-composer').innerHTML = `<h2>Composer</h2><p class="lead">Cochez des questions puis copiez-les dans le format voulu : GIFT pour Moodle (Banque de questions › Importer), ou tableau pour le modèle d'import Kahoot.</p>
    <div class="ctl"><div class="seg" role="group" aria-label="Source">${[['tout','Toutes'],['auth','Rédigées'],['auto','Automatiques']].map(([k, v]) => `<button data-s="${k}" aria-pressed="${src === k}">${v}</button>`).join('')}</div>
     <span class="soon">${rows.length} questions${rows.length > shown.length ? ', 200 premières affichées : affinez avec la recherche ou les onglets' : ''}</span></div>
    <div class="sticky"><span class="n">${picked.size} sélectionnée${picked.size > 1 ? 's' : ''}</span>
     <button class="btn" id="all">Tout cocher</button><button class="btn" id="none" ${picked.size ? '' : 'disabled'}>Vider</button>
-    <button class="btn main" data-f="gift" ${picked.size ? '' : 'disabled'}>GIFT</button><button class="btn main" data-f="kahoot" ${picked.size ? '' : 'disabled'}>Kahoot</button><button class="btn main" data-f="md" ${picked.size ? '' : 'disabled'}>Markdown</button></div>
+    <button class="btn main" data-f="gift" ${picked.size ? '' : 'disabled'}>GIFT</button><button class="btn main" data-f="kahoot" ${picked.size ? '' : 'disabled'}>Kahoot</button></div>
    <div id="export"></div>
    <div>${shown.map(x => `<label class="qrow"><input type="checkbox" data-id="${esc(x.id)}" ${picked.has(x.id) ? 'checked' : ''}><span><span class="src">${x.auto ? 'Automatique · ' + esc(BY[x.term].fr) : 'Rédigée · ' + esc(x.quizTitle)}</span><br>${md(qPlain(x))}<br><span class="good">✓ ${md(x.options.filter(o => o.correct).map(optText).join(' ; '))}</span></span></label>`).join('')}</div>`;
   $('#v-composer').querySelectorAll('.seg button').forEach(b => b.onclick = () => { src = b.dataset.s; drawComposer(); });
@@ -585,14 +598,13 @@ function exportText(f) {
     const n = x.options.filter(o => o.correct).length;
     return `${head} {\n${x.options.map(o => '  ' + (x.type !== 'qcm-multiple' ? (o.correct ? '=' : '~') : (o.correct ? `~%${Math.floor(100 / n)}%` : '~%-100%')) + giftEsc(optText(o))).join('\n')}\n  ${fb}\n}`;
   }).join('\n\n') + '\n';
-  if (f === 'kahoot') return ['Question\tAnswer 1\tAnswer 2\tAnswer 3\tAnswer 4\tTime limit (sec)\tCorrect answer(s)'].concat(qs.map(x => {
+  return ['Question\tAnswer 1\tAnswer 2\tAnswer 3\tAnswer 4\tTime limit (sec)\tCorrect answer(s)'].concat(qs.map(x => {
     const o = x.options.slice(0, 4), cut = (s, n) => String(s).replace(/`/g, '').replace(/\s+/g, ' ').slice(0, n);
     return [cut(qPlain(x), 120), ...o.map(v => cut(optText(v), 75)), ...Array(4 - o.length).fill(''), x.gen === 'term' || x.gen === 'def' ? 60 : 20, o.map((v, k) => v.correct ? k + 1 : 0).filter(Boolean).join(',')].join('\t');
   })).join('\n') + '\n';
-  return qs.map((x, i) => `**${i + 1}. ${qPlain(x)}**\n\n${x.options.map(o => `- [${o.correct ? 'x' : ' '}] ${optText(o)}`).join('\n')}\n\n<details>\n  <summary>Voir la réponse</summary>\n  <p>${esc(explain(x)).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>\n</details>`).join('\n\n---\n\n') + '\n';
 }
 function showExport(f) {
-  const label = { gift: 'GIFT (Moodle)', kahoot: 'Kahoot : coller dans la première feuille du modèle d\'import, à partir de la ligne des questions', md: 'Markdown (format cours-web)' }[f];
+  const label = { gift: 'GIFT (Moodle)', kahoot: 'Kahoot : coller dans la première feuille du modèle d\'import, à partir de la ligne des questions' }[f];
   $('#export').innerHTML = `<div style="padding:14px 0"><b>${esc(label)}</b> <span id="ex-ok" class="soon" role="status"></span><textarea class="out" readonly id="ex"></textarea><div class="acts" style="margin-top:8px"><button class="btn main" id="ex-cp">Copier</button></div></div>`;
   $('#ex').value = exportText(f);
   $('#ex-cp').onclick = () => copy($('#ex').value, 'Copié', '#ex-ok');

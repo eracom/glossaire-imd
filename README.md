@@ -141,6 +141,8 @@ En plus du site, la construction publie :
 | [`quiz.json`](https://code.eracom-pedagogique.ch/glossaire-imd/quiz.json) | tous les quiz rédigés |
 | `exports/<id-du-quiz>.gift.txt` | chaque quiz rédigé au format GIFT, à importer dans Moodle (Banque de questions › Importer) |
 
-Pour une sélection de questions (rédigées ou automatiques) en GIFT, Kahoot ou Markdown, utiliser la page **Composer** du site.
+Pour une sélection de questions (rédigées ou automatiques) en GIFT ou Kahoot, utiliser la page **Composer** du site.
+
+Pour réviser les fiches dans Anki, le lien **Télécharger pour Anki** de la liste des termes produit un fichier texte tabulé (UTF-8) : une carte par terme affiché (matière, recherche et langue en cours), recto le terme, verso la définition, avec la matière en étiquette. Dans Anki : Fichier › Importer, type de note « Basique ».
 
 
